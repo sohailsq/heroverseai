@@ -51,7 +51,7 @@ import com.example.ui.theme.BackgroundDark
 import com.example.ui.theme.CardStrokeSubtle
 import com.example.ui.theme.GlassWhite10
 import com.example.ui.theme.GlassWhite5
-import com.example.ui.theme.PrimaryCyan
+import com.example.ui.theme.AccentPrimary
 import com.example.ui.theme.SurfaceDark
 import com.example.ui.theme.SurfaceVariantDark
 import com.example.ui.theme.TextPrimary
@@ -89,7 +89,7 @@ fun DiscoverScreen(
             Text(
                 text = "SEARCH & DISCOVER",
                 style = MaterialTheme.typography.labelSmall,
-                color = PrimaryCyan,
+                color = AccentPrimary,
                 fontWeight = FontWeight.Black,
                 letterSpacing = 2.sp
             )
@@ -117,7 +117,7 @@ fun DiscoverScreen(
                     Icon(
                         imageVector = Icons.Rounded.Search,
                         contentDescription = "Search",
-                        tint = PrimaryCyan,
+                        tint = AccentPrimary,
                         modifier = Modifier.size(20.dp)
                     )
                 },
@@ -136,7 +136,7 @@ fun DiscoverScreen(
                 singleLine = true,
                 shape = RoundedCornerShape(16.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = PrimaryCyan,
+                    focusedBorderColor = AccentPrimary,
                     unfocusedBorderColor = GlassWhite10,
                     focusedTextColor = TextPrimary,
                     unfocusedTextColor = TextPrimary,
@@ -219,7 +219,7 @@ fun DiscoverScreen(
                 Text(
                     text = "RESET FILTERS",
                     style = MaterialTheme.typography.labelSmall,
-                    color = PrimaryCyan,
+                    color = AccentPrimary,
                     fontWeight = FontWeight.Black,
                     modifier = Modifier.clickable {
                         viewModel.onSearchQueryChange("")
@@ -268,9 +268,7 @@ fun DiscoverScreen(
                             val next = if (isInWatchlist || isWatched) WatchStatus.NONE else WatchStatus.PLAN_TO_WATCH
                             viewModel.setWatchStatus(media.id, next)
                         },
-                        cardWidth = 170,
-                        cardHeight = 220
-                    )
+                        cardWidth = 170)
                 }
             }
         }
@@ -286,10 +284,10 @@ fun FilterPill(
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(10.dp))
-            .background(if (isSelected) PrimaryCyan else GlassWhite5)
+            .background(if (isSelected) AccentPrimary else GlassWhite5)
             .border(
                 1.dp,
-                if (isSelected) PrimaryCyan else GlassWhite10,
+                if (isSelected) AccentPrimary else GlassWhite10,
                 RoundedCornerShape(10.dp)
             )
             .clickable(onClick = onClick)

@@ -1,0 +1,1731 @@
+{
+  "universes": [
+    {
+      "id": "mcu",
+      "name": "Marvel Cinematic Universe",
+      "code": "MCU",
+      "tagLine": "Earth-616 and the expanding Sacred Multiverse",
+      "description": "The interconnected cinematic universe created by Marvel Studios featuring Iron Man, Captain America, Thor, and the sprawling Avengers saga through Phases 1 to 6.",
+      "debutYear": 2008,
+      "keyCharacterIds": [
+        "iron_man",
+        "captain_america",
+        "thor",
+        "spider_man_peter",
+        "thanos",
+        "loki",
+        "doctor_strange",
+        "scarlet_witch"
+      ],
+      "totalMoviesCount": 34,
+      "totalShowsCount": 12,
+      "timelineType": "Phases 1-6 & Multiverse Sagas"
+    },
+    {
+      "id": "dcu",
+      "name": "DC Universe & Elseworlds",
+      "code": "DCU",
+      "tagLine": "Gods and Monsters: Legends of Gotham, Metropolis and Themyscira",
+      "description": "The grand DC pantheon encompassing classic cinematic masterworks like The Dark Knight, Zack Snyder's epic Justice League, and James Gunn's DCU Chapter One: Gods and Monsters.",
+      "debutYear": 1978,
+      "keyCharacterIds": [
+        "batman_bruce",
+        "superman_clark",
+        "wonder_woman",
+        "joker",
+        "lex_luthor",
+        "flash_barry"
+      ],
+      "totalMoviesCount": 28,
+      "totalShowsCount": 9,
+      "timelineType": "DCU Gods & Monsters / Elseworlds"
+    },
+    {
+      "id": "spider_verse",
+      "name": "Spider-Verse & Sony Multiverse",
+      "code": "SPIDER_VERSE",
+      "tagLine": "Every universe has its Spider-Hero",
+      "description": "An Oscar-winning animated and live-action multiverse following Miles Morales, Gwen Stacy, Peter Parker, and the Web of Life and Destiny across infinite dimensions.",
+      "debutYear": 2018,
+      "keyCharacterIds": [
+        "spider_man_miles",
+        "spider_gwen",
+        "spider_man_peter",
+        "venom_eddie",
+        "green_goblin"
+      ],
+      "totalMoviesCount": 6,
+      "totalShowsCount": 2,
+      "timelineType": "Dimensional Web Timeline"
+    },
+    {
+      "id": "x_men",
+      "name": "X-Men & Mutant Universe",
+      "code": "X_MEN",
+      "tagLine": "Protecting a world that fears and hates them",
+      "description": "The saga of Homo Superior, led by Charles Xavier and Magneto, spanning classic films, modern timeline resets, Deadpool crossovers, and the acclaimed X-Men '97.",
+      "debutYear": 2000,
+      "keyCharacterIds": [
+        "wolverine_logan",
+        "magneto",
+        "deadpool_wade",
+        "professor_x",
+        "storm"
+      ],
+      "totalMoviesCount": 13,
+      "totalShowsCount": 4,
+      "timelineType": "Original & Altered Timeline"
+    },
+    {
+      "id": "dc_animated",
+      "name": "DC Animated Universe (DCAU)",
+      "code": "ANIMATED_DC",
+      "tagLine": "The definitive animated comic book mythology",
+      "description": "The gold standard of superhero animation that began with Batman: The Animated Series and expanded through Superman, Justice League Unlimited, and seminal animated films.",
+      "debutYear": 1992,
+      "keyCharacterIds": [
+        "batman_bruce",
+        "superman_clark",
+        "joker",
+        "nightwing_dick"
+      ],
+      "totalMoviesCount": 40,
+      "totalShowsCount": 8,
+      "timelineType": "DCAU & DCAMU Continuity"
+    },
+    {
+      "id": "marvel_animated",
+      "name": "Marvel Animated Universe",
+      "code": "ANIMATED_MARVEL",
+      "tagLine": "Iconic Saturday morning classics and modern masterpieces",
+      "description": "Home to Spider-Man (1994), X-Men '97, What If...?, and thrilling animated explorations of Marvel lore.",
+      "debutYear": 1994,
+      "keyCharacterIds": [
+        "wolverine_logan",
+        "spider_man_peter",
+        "magneto",
+        "doctor_strange"
+      ],
+      "totalMoviesCount": 12,
+      "totalShowsCount": 10,
+      "timelineType": "Marvel Animated Timelines"
+    }
+  ],
+  "teams": [
+    {
+      "id": "avengers",
+      "name": "The Avengers",
+      "universe": "MCU",
+      "leader": "Steve Rogers / Tony Stark",
+      "headquarters": "Avengers Compound, Upstate New York",
+      "firstAppearance": "The Avengers (2012)",
+      "description": "Earth's Mightiest Heroes assembled to fight the battles that humanity never could.",
+      "memberCharacterIds": [
+        "iron_man",
+        "captain_america",
+        "thor",
+        "doctor_strange",
+        "spider_man_peter",
+        "scarlet_witch"
+      ],
+      "featuredMediaIds": [
+        "m_avengers_endgame",
+        "m_avengers_infinity",
+        "m_avengers_2012"
+      ],
+      "motto": "Avengers Assemble!"
+    },
+    {
+      "id": "justice_league",
+      "name": "Justice League",
+      "universe": "DCU",
+      "leader": "Batman / Superman / Wonder Woman",
+      "headquarters": "The Watchtower, Earth Orbit / Hall of Justice",
+      "firstAppearance": "The Brave and the Bold #28 (1960)",
+      "description": "The supreme coalition of Earth's greatest protectors standing against cosmic and interdimensional threats.",
+      "memberCharacterIds": [
+        "superman_clark",
+        "batman_bruce",
+        "wonder_woman",
+        "flash_barry"
+      ],
+      "featuredMediaIds": [
+        "m_justice_league_snyder",
+        "m_justice_league_unlimited"
+      ],
+      "motto": "Truth, Justice, and a Better Tomorrow."
+    },
+    {
+      "id": "x_men_team",
+      "name": "The X-Men",
+      "universe": "X_MEN",
+      "leader": "Professor Charles Xavier / Cyclops",
+      "headquarters": "Xavier Institute for Higher Learning, Salem Center, NY",
+      "firstAppearance": "The X-Men #1 (1963)",
+      "description": "Mutant heroes dedicated to peaceful coexistence between mutants and humans.",
+      "memberCharacterIds": [
+        "wolverine_logan",
+        "storm",
+        "magneto"
+      ],
+      "featuredMediaIds": [
+        "m_xmen_days_future_past",
+        "s_xmen_97",
+        "m_logan"
+      ],
+      "motto": "Mutant and Proud."
+    },
+    {
+      "id": "guardians_galaxy",
+      "name": "Guardians of the Galaxy",
+      "universe": "MCU",
+      "leader": "Peter Quill (Star-Lord)",
+      "headquarters": "The Bowie / Knowhere",
+      "firstAppearance": "Guardians of the Galaxy (2014)",
+      "description": "A ragtag group of galactic outlaws turned heroic protectors of the cosmos.",
+      "memberCharacterIds": [
+        "thor"
+      ],
+      "featuredMediaIds": [
+        "m_guardians_vol3",
+        "m_avengers_infinity"
+      ],
+      "motto": "We're the Guardians of the Galaxy."
+    },
+    {
+      "id": "spider_society",
+      "name": "Spider-Society",
+      "universe": "SPIDER_VERSE",
+      "leader": "Miguel O'Hara (Spider-Man 2099)",
+      "headquarters": "Nueva York (Earth-928)",
+      "firstAppearance": "Spider-Man: Across the Spider-Verse (2023)",
+      "description": "An elite cross-dimensional force of Spider-Heroes guarding the Canon Events of the Web of Life.",
+      "memberCharacterIds": [
+        "spider_man_miles",
+        "spider_gwen",
+        "spider_man_peter"
+      ],
+      "featuredMediaIds": [
+        "m_spider_across_verse",
+        "m_spider_into_verse"
+      ],
+      "motto": "Protecting the Multiversal Canon."
+    },
+    {
+      "id": "sinister_six",
+      "name": "Sinister Six",
+      "universe": "MCU",
+      "leader": "Green Goblin / Doc Ock",
+      "headquarters": "Varies across dimensions",
+      "firstAppearance": "The Amazing Spider-Man Annual #1 (1964)",
+      "description": "A notorious coalition of Spider-Man's deadliest adversaries banded together to destroy the web-slinger.",
+      "memberCharacterIds": [
+        "green_goblin",
+        "venom_eddie"
+      ],
+      "featuredMediaIds": [
+        "m_spider_no_way_home"
+      ],
+      "motto": "United to crush Spider-Man."
+    }
+  ],
+  "characters": [
+    {
+      "id": "spider_man_peter",
+      "name": "Spider-Man",
+      "realName": "Peter Parker",
+      "aliases": [
+        "Your Friendly Neighborhood Spider-Man",
+        "Web-Slinger",
+        "Wall-Crawler",
+        "Iron Spider"
+      ],
+      "universe": "MCU",
+      "alignment": "HERO",
+      "popularityScore": 99,
+      "firstAppearance": "Amazing Fantasy #15 (1962)",
+      "biography": "Bitten by a radioactive spider, Queens high school student Peter Parker gained extraordinary arachnid abilities. After the tragic loss of his Uncle Ben, Peter learned that with great power comes great responsibility, dedicating his life to protecting New York and the multiverse.",
+      "powers": [
+        "Wall-Crawling",
+        "Superhuman Strength & Agility",
+        "Spider-Sense Danger Precognition",
+        "Accelerated Healing",
+        "Genius-level Intellect"
+      ],
+      "powerLevel": 88,
+      "weaponsAndGear": [
+        "Synthetic Web-Shooters",
+        "Stark Nanotech Iron Spider Suit",
+        "Integrated Multiverse Suit"
+      ],
+      "affiliations": [
+        "The Avengers",
+        "Spider-Society",
+        "Daily Bugle"
+      ],
+      "enemies": [
+        "Green Goblin",
+        "Doctor Octopus",
+        "Venom",
+        "Electro",
+        "Mysterio"
+      ],
+      "allies": [
+        "Iron Man",
+        "Doctor Strange",
+        "Ned Leeds",
+        "MJ",
+        "Miles Morales"
+      ],
+      "comicOrigin": "Created by Stan Lee and Steve Ditko.",
+      "featuredMediaIds": [
+        "m_spider_no_way_home",
+        "m_spider_into_verse",
+        "m_avengers_infinity",
+        "s_spider_animated_94"
+      ],
+      "quote": "With great power, there must also come great responsibility.",
+      "accentColor": 4293272617
+    },
+    {
+      "id": "batman_bruce",
+      "name": "Batman",
+      "realName": "Bruce Wayne",
+      "aliases": [
+        "The Dark Knight",
+        "The Caped Crusader",
+        "World's Greatest Detective",
+        "Matches Malone"
+      ],
+      "universe": "DCU",
+      "alignment": "HERO",
+      "popularityScore": 98,
+      "firstAppearance": "Detective Comics #27 (1939)",
+      "biography": "Witnessing the brutal murder of his parents as a child, billionaire Bruce Wayne swore vengeance against criminals. Honing his mind, physical prowess, martial arts, and cutting-edge forensic science, he became Gotham City's ultimate vigilante.",
+      "powers": [
+        "Peak Human Physical Conditioning",
+        "Master Martial Artist (127 Disciplines)",
+        "Genius-Level Detective & Tactician",
+        "Stealth & Infiltration Master",
+        "Indomitable Willpower"
+      ],
+      "powerLevel": 85,
+      "weaponsAndGear": [
+        "Kevlar Batsuit & Cape Glider",
+        "Batarangs & Grapple Gun",
+        "Batmobile & Batwing",
+        "Utility Belt with Tactical EMPs"
+      ],
+      "affiliations": [
+        "Justice League",
+        "Bat-Family",
+        "Wayne Enterprises"
+      ],
+      "enemies": [
+        "The Joker",
+        "The Riddler",
+        "Bane",
+        "Ra's al Ghul",
+        "Penguin"
+      ],
+      "allies": [
+        "Alfred Pennyworth",
+        "Jim Gordon",
+        "Nightwing",
+        "Superman",
+        "Wonder Woman"
+      ],
+      "comicOrigin": "Created by Bob Kane and Bill Finger.",
+      "featuredMediaIds": [
+        "m_the_batman_2022",
+        "m_the_dark_knight",
+        "s_batman_tas",
+        "m_justice_league_snyder"
+      ],
+      "quote": "I am vengeance. I am the night. I am Batman!",
+      "accentColor": 4278482674
+    },
+    {
+      "id": "superman_clark",
+      "name": "Superman",
+      "realName": "Clark Kent / Kal-El",
+      "aliases": [
+        "Man of Steel",
+        "The Last Son of Krypton",
+        "Big Blue Boy Scout",
+        "Champion of the Oppressed"
+      ],
+      "universe": "DCU",
+      "alignment": "HERO",
+      "popularityScore": 97,
+      "firstAppearance": "Action Comics #1 (1938)",
+      "biography": "Sent to Earth as an infant from the dying planet Krypton, Kal-El was raised in Smallville, Kansas as Clark Kent. Empowered by Earth's yellow sun, he stands as the universe's greatest beacon of hope, truth, and compassion.",
+      "powers": [
+        "Solar Radiation Empowerment",
+        "Flight & Superhuman Speed",
+        "Invulnerability",
+        "Heat Vision & Freeze Breath",
+        "Super Hearing & X-Ray Vision"
+      ],
+      "powerLevel": 99,
+      "weaponsAndGear": [
+        "Kryptonian Bio-Suit",
+        "Fortress of Solitude Archives"
+      ],
+      "affiliations": [
+        "Justice League",
+        "Daily Planet",
+        "House of El"
+      ],
+      "enemies": [
+        "Lex Luthor",
+        "Brainiac",
+        "General Zod",
+        "Doomsday",
+        "Darkseid"
+      ],
+      "allies": [
+        "Lois Lane",
+        "Batman",
+        "Wonder Woman",
+        "Jimmy Olsen"
+      ],
+      "comicOrigin": "Created by Jerry Siegel and Joe Shuster.",
+      "featuredMediaIds": [
+        "m_superman_2025",
+        "m_justice_league_snyder",
+        "s_justice_league_unlimited"
+      ],
+      "quote": "There is a right and a wrong in the universe, and the distinction is not hard to make.",
+      "accentColor": 4278236376
+    },
+    {
+      "id": "iron_man",
+      "name": "Iron Man",
+      "realName": "Tony Stark",
+      "aliases": [
+        "Armored Avenger",
+        "Genius Billionaire Playboy Philanthropist",
+        "The Merchant of Death (Formerly)"
+      ],
+      "universe": "MCU",
+      "alignment": "HERO",
+      "popularityScore": 96,
+      "firstAppearance": "Tales of Suspense #39 (1963)",
+      "biography": "Wounded and captured by terrorists, weapons industrialist Tony Stark built an armored suit of powered exo-armor to escape. Transforming himself into Iron Man, he redefined himself from war profiteer to Earth's premier protector.",
+      "powers": [
+        "Super-Genius Level Engineering & Cybernetics",
+        "Powered Armor Flight & Thrusters",
+        "Arc Reactor Energy Beams & Repulsors",
+        "Nanotech Armor Reconfiguration",
+        "Tactical AI Integration (JARVIS/FRIDAY)"
+      ],
+      "powerLevel": 92,
+      "weaponsAndGear": [
+        "Mark LXXXV Nanotech Armor",
+        "Repulsor Rays & Unibeam",
+        "Hulkbuster Suit",
+        "Nano-Gauntlet"
+      ],
+      "affiliations": [
+        "The Avengers",
+        "Stark Industries",
+        "Illuminati"
+      ],
+      "enemies": [
+        "Thanos",
+        "Obadiah Stane",
+        "Mandarin",
+        "Whiplash",
+        "Ultron"
+      ],
+      "allies": [
+        "James Rhodes (War Machine)",
+        "Pepper Potts",
+        "Spider-Man",
+        "Captain America"
+      ],
+      "comicOrigin": "Created by Stan Lee, Larry Lieber, Don Heck, and Jack Kirby.",
+      "featuredMediaIds": [
+        "m_iron_man_2008",
+        "m_avengers_endgame",
+        "m_avengers_infinity"
+      ],
+      "quote": "I am Iron Man.",
+      "accentColor": 4294955366
+    },
+    {
+      "id": "wolverine_logan",
+      "name": "Wolverine",
+      "realName": "James 'Logan' Howlett",
+      "aliases": [
+        "Weapon X",
+        "Patch",
+        "The Wolverine",
+        "Agent Ten"
+      ],
+      "universe": "X_MEN",
+      "alignment": "ANTI_HERO",
+      "popularityScore": 96,
+      "firstAppearance": "The Incredible Hulk #180 (1974)",
+      "biography": "A mutant endowed with an accelerated healing factor, heightened animalistic senses, and retractable bone claws. Subjected to the brutal Weapon X program, his skeleton was bonded with indestructible Adamantium.",
+      "powers": [
+        "Regenerative Healing Factor",
+        "Indestructible Adamantium Skeleton & Claws",
+        "Superhuman Senses & Reflexes",
+        "Extended Longevity",
+        "Master Berserker Combatant"
+      ],
+      "powerLevel": 90,
+      "weaponsAndGear": [
+        "Adamantium Claws (6 Retractable 12-inch blades)",
+        "Yellow/Blue Combat Suit"
+      ],
+      "affiliations": [
+        "X-Men",
+        "X-Force",
+        "Alpha Flight",
+        "Weapon X"
+      ],
+      "enemies": [
+        "Sabretooth",
+        "Magneto",
+        "Lady Deathstrike",
+        "Silver Samurai"
+      ],
+      "allies": [
+        "Professor X",
+        "Deadpool",
+        "Jean Grey",
+        "Cyclops",
+        "Storm"
+      ],
+      "comicOrigin": "Created by Roy Thomas, Len Wein, and John Romita Sr.",
+      "featuredMediaIds": [
+        "m_deadpool_wolverine",
+        "m_logan",
+        "m_xmen_days_future_past",
+        "s_xmen_97"
+      ],
+      "quote": "I'm the best there is at what I do, but what I do best isn't very nice.",
+      "accentColor": 4294286859
+    },
+    {
+      "id": "deadpool_wade",
+      "name": "Deadpool",
+      "realName": "Wade Winston Wilson",
+      "aliases": [
+        "Merc with a Mouth",
+        "Marvel Jesus",
+        "Regenerating Degenerate"
+      ],
+      "universe": "X_MEN",
+      "alignment": "ANTI_HERO",
+      "popularityScore": 95,
+      "firstAppearance": "The New Mutants #98 (1991)",
+      "biography": "Former special forces operative turned mercenary who underwent experimental gene therapy that granted an extreme healing factor while disfiguring his body. Wade possesses the unique fourth-wall breaking awareness.",
+      "powers": [
+        "Unstoppable Regenerative Healing Factor",
+        "Immunity to Toxins & Disease",
+        "Fourth-Wall Breaking Awareness",
+        "Master Swordsman & Marksman"
+      ],
+      "powerLevel": 87,
+      "weaponsAndGear": [
+        "Twin Katanas (Bea & Arthur)",
+        "Dual Desert Eagles",
+        "Time-Travel Tempad (TVA)"
+      ],
+      "affiliations": [
+        "X-Force",
+        "TVA / Multiverse Alliance",
+        "Deadpool Corps"
+      ],
+      "enemies": [
+        "Ajax",
+        "Cassandra Nova",
+        "Juggernaut"
+      ],
+      "allies": [
+        "Wolverine",
+        "Blind Al",
+        "Colossus",
+        "Vanessa",
+        "Dogpool"
+      ],
+      "comicOrigin": "Created by Fabian Nicieza and Rob Liefeld.",
+      "featuredMediaIds": [
+        "m_deadpool_wolverine",
+        "m_deadpool_2"
+      ],
+      "quote": "I am Marvel Jesus!",
+      "accentColor": 4294912621
+    },
+    {
+      "id": "spider_man_miles",
+      "name": "Spider-Man",
+      "realName": "Miles Morales",
+      "aliases": [
+        "Ultimate Spider-Man",
+        "Brooklyn's Spider-Man",
+        "The Anomaly"
+      ],
+      "universe": "SPIDER_VERSE",
+      "alignment": "HERO",
+      "popularityScore": 94,
+      "firstAppearance": "Ultimate Fallout #4 (2011)",
+      "biography": "A Brooklyn teenager bitten by a genetically altered spider from Earth-42. Taking up the mantle of Spider-Man, Miles discovers unique bio-electric Venom Strikes and camouflage abilities while defying predefined multiversal canon.",
+      "powers": [
+        "Venom Strike Bio-Electrokinesis",
+        "Active Optical Camouflage Invisibility",
+        "Spider-Sense & Enhanced Reflexes",
+        "Wall-Crawling & Super Strength"
+      ],
+      "powerLevel": 89,
+      "weaponsAndGear": [
+        "Custom Graffiti Web-Shooters",
+        "Air Jordan 1s & Hooded Spider-Suit"
+      ],
+      "affiliations": [
+        "Spider-Society (Rogue)",
+        "Champions",
+        "Brooklyn Visions Academy"
+      ],
+      "enemies": [
+        "The Spot",
+        "Kingpin",
+        "Prowler (Uncle Aaron)",
+        "Miguel O'Hara"
+      ],
+      "allies": [
+        "Gwen Stacy",
+        "Peter B. Parker",
+        "Spider-Punk (Hobie Brown)",
+        "Pavitr Prabhakar"
+      ],
+      "comicOrigin": "Created by Brian Michael Bendis and Sara Pichelli.",
+      "featuredMediaIds": [
+        "m_spider_into_verse",
+        "m_spider_across_verse"
+      ],
+      "quote": "Everyone keeps telling me how my story is supposed to go. Nah. I'm-a do my own thing.",
+      "accentColor": 4294901887
+    },
+    {
+      "id": "the_joker",
+      "name": "The Joker",
+      "realName": "Unknown (Jack Napier / Arthur Fleck)",
+      "aliases": [
+        "Clown Prince of Crime",
+        "The Harlequin of Hate",
+        "Agent of Chaos"
+      ],
+      "universe": "DCU",
+      "alignment": "VILLAIN",
+      "popularityScore": 97,
+      "firstAppearance": "Batman #1 (1940)",
+      "biography": "The ultimate antithesis of Batman. A psychopathic criminal mastermind with a warped sense of theatrical sadism who believes that one bad day is all that separates an ordinary person from absolute madness.",
+      "powers": [
+        "Unpredictable Genius Tactician",
+        "Complete Psychological Immunity to Fear",
+        "Chemical & Toxin Synthesis Master",
+        "Lethal Slapstick Combatant"
+      ],
+      "powerLevel": 82,
+      "weaponsAndGear": [
+        "Joker Venom / Laughing Gas",
+        "Acid-Spraying Lapel Flower",
+        "Explosive Chattering Teeth",
+        "Custom Revolvers & Knives"
+      ],
+      "affiliations": [
+        "Injustice League",
+        "Legion of Doom"
+      ],
+      "enemies": [
+        "Batman",
+        "Jim Gordon",
+        "Batgirl (Barbara Gordon)",
+        "Robin"
+      ],
+      "allies": [
+        "Harley Quinn (Intermittently)",
+        "Punchline"
+      ],
+      "comicOrigin": "Created by Bill Finger, Bob Kane, and Jerry Robinson.",
+      "featuredMediaIds": [
+        "m_the_dark_knight",
+        "s_batman_tas",
+        "m_joker_2019"
+      ],
+      "quote": "Why so serious?",
+      "accentColor": 4288499421
+    },
+    {
+      "id": "thanos",
+      "name": "Thanos",
+      "realName": "Thanos of Titan",
+      "aliases": [
+        "The Mad Titan",
+        "Lord Thanos",
+        "Wielder of the Infinity Gauntlet"
+      ],
+      "universe": "MCU",
+      "alignment": "VILLAIN",
+      "popularityScore": 95,
+      "firstAppearance": "The Invincible Iron Man #55 (1973)",
+      "biography": "A genocidal warlord from the ruined moon of Titan who believed that the universe's resources were finite and could only be saved by wiping out exactly half of all living beings using the six Infinity Stones.",
+      "powers": [
+        "Godlike Titan Physiology & Super Strength",
+        "Near-Total Invulnerability",
+        "Cosmic Tactical Genius",
+        "Omnipotence with Infinity Stones"
+      ],
+      "powerLevel": 98,
+      "weaponsAndGear": [
+        "The Infinity Gauntlet",
+        "Double-Edged Uru War Blade",
+        "Sanctuary II Flagship"
+      ],
+      "affiliations": [
+        "The Black Order",
+        "Titan Royal Court"
+      ],
+      "enemies": [
+        "The Avengers",
+        "Guardians of the Galaxy",
+        "Doctor Strange",
+        "Thor"
+      ],
+      "allies": [
+        "Ebony Maw",
+        "Cull Obsidian",
+        "Proxima Midnight",
+        "Corvus Glaive"
+      ],
+      "comicOrigin": "Created by Jim Starlin.",
+      "featuredMediaIds": [
+        "m_avengers_infinity",
+        "m_avengers_endgame"
+      ],
+      "quote": "I am inevitable.",
+      "accentColor": 4291263999
+    },
+    {
+      "id": "magneto",
+      "name": "Magneto",
+      "realName": "Max Eisenhardt / Erik Lehnsherr",
+      "aliases": [
+        "Master of Magnetism",
+        "White King",
+        "Creator of Asteroid M"
+      ],
+      "universe": "X_MEN",
+      "alignment": "ANTI_HERO",
+      "popularityScore": 93,
+      "firstAppearance": "The X-Men #1 (1963)",
+      "biography": "A Holocaust survivor who witnessed the depths of human cruelty. Magneto believes that mutants are the rightful evolutionary successors to Homo Sapiens and will fight by any means necessary to prevent mutant genocide.",
+      "powers": [
+        "Omega-Level Magnetism & Ferrokinesis",
+        "Electromagnetic Forcefield Generation",
+        "Flight via Magnetic Levitation",
+        "Subatomic Metallic Manipulation"
+      ],
+      "powerLevel": 96,
+      "weaponsAndGear": [
+        "Telepathy-Shielding Crimson Helmet",
+        "Electromagnetic Armor"
+      ],
+      "affiliations": [
+        "Brotherhood of Mutants",
+        "Acolytes",
+        "X-Men (Council)"
+      ],
+      "enemies": [
+        "Sentinels",
+        "Bolivar Trask",
+        "Anti-Mutant Humans"
+      ],
+      "allies": [
+        "Charles Xavier",
+        "Mystique",
+        "Rogue",
+        "Scarlet Witch"
+      ],
+      "comicOrigin": "Created by Stan Lee and Jack Kirby.",
+      "featuredMediaIds": [
+        "m_xmen_days_future_past",
+        "s_xmen_97",
+        "m_xmen_first_class"
+      ],
+      "quote": "You are a god among insects. Never let them tell you otherwise.",
+      "accentColor": 4292617766
+    },
+    {
+      "id": "doctor_strange",
+      "name": "Doctor Strange",
+      "realName": "Stephen Strange",
+      "aliases": [
+        "Master of the Mystic Arts",
+        "Former Sorcerer Supreme"
+      ],
+      "universe": "MCU",
+      "alignment": "HERO",
+      "popularityScore": 92,
+      "firstAppearance": "Strange Tales #110 (1963)",
+      "biography": "A brilliant yet arrogant neurosurgeon who discovered Kamar-Taj and the mystic arts after a devastating car crash ruined his hands. He became Earth's premier protector against multiversal and dimensional entities.",
+      "powers": [
+        "Mastery of Eldritch Magic & Spells",
+        "Multiversal Portal Generation",
+        "Astral Projection",
+        "Mirror Dimension Manipulation",
+        "Time Manipulation (with Eye of Agamotto)"
+      ],
+      "powerLevel": 95,
+      "weaponsAndGear": [
+        "Cloak of Levitation",
+        "Eye of Agamotto",
+        "Sling Ring",
+        "Book of Vishanti"
+      ],
+      "affiliations": [
+        "Masters of the Mystic Arts",
+        "The Avengers",
+        "Illuminati"
+      ],
+      "enemies": [
+        "Dormammu",
+        "Kaecilius",
+        "Scarlet Witch (Corrupted)",
+        "Sinister Strange"
+      ],
+      "allies": [
+        "Wong",
+        "America Chavez",
+        "Spider-Man",
+        "Clea"
+      ],
+      "comicOrigin": "Created by Stan Lee and Steve Ditko.",
+      "featuredMediaIds": [
+        "m_doctor_strange_mom",
+        "m_spider_no_way_home",
+        "m_avengers_infinity"
+      ],
+      "quote": "We never lose our demons, we only learn to live above them.",
+      "accentColor": 4278248959
+    },
+    {
+      "id": "wonder_woman",
+      "name": "Wonder Woman",
+      "realName": "Diana of Themyscira / Diana Prince",
+      "aliases": [
+        "Princess of the Amazons",
+        "Goddess of Truth",
+        "Spirit of Truth"
+      ],
+      "universe": "DCU",
+      "alignment": "HERO",
+      "popularityScore": 93,
+      "firstAppearance": "All Star Comics #8 (1941)",
+      "biography": "An immortal Amazonian demigoddess sculpted from clay by Queen Hippolyta and blessed by the Olympian Gods. Diana left her hidden sanctuary of Themyscira to champion peace, love, and justice in the world of men.",
+      "powers": [
+        "Demigod Superhuman Strength & Durability",
+        "Supersonic Flight & Speed",
+        "Divine Combat Training & Agility",
+        "Animal Empathy & Longevity"
+      ],
+      "powerLevel": 94,
+      "weaponsAndGear": [
+        "Lasso of Truth (Hestia)",
+        "Indestructible Bracelets of Submission",
+        "Sword of Athena & Shield",
+        "Royal Amazon Tiara"
+      ],
+      "affiliations": [
+        "Justice League",
+        "Amazons of Themyscira"
+      ],
+      "enemies": [
+        "Ares",
+        "Cheetah",
+        "Circe",
+        "Maxwell Lord"
+      ],
+      "allies": [
+        "Steve Trevor",
+        "Batman",
+        "Superman",
+        "Hippolyta"
+      ],
+      "comicOrigin": "Created by William Moulton Marston.",
+      "featuredMediaIds": [
+        "m_wonder_woman_2017",
+        "m_justice_league_snyder"
+      ],
+      "quote": "I will fight for those who cannot fight for themselves.",
+      "accentColor": 4294955366
+    }
+  ],
+  "mediaItems": [
+    {
+      "id": "m_deadpool_wolverine",
+      "title": "Deadpool & Wolverine",
+      "tagLine": "Come together.",
+      "overview": "A listless Wade Wilson toils away in civilian life with his days as the morally flexible mercenary behind him. But when an existential crisis threatens his home world, he reluctantly suits up again and must convince an even more reluctant Wolverine to help save their timeline.",
+      "releaseYear": 2024,
+      "releaseDate": "July 26, 2024",
+      "rating": 8.6,
+      "votesCount": "480K",
+      "durationMinutes": 128,
+      "genres": [
+        "Action",
+        "Comedy",
+        "Sci-Fi",
+        "Multiverse"
+      ],
+      "type": "MOVIE",
+      "universe": "MCU",
+      "characterIds": [
+        "deadpool_wade",
+        "wolverine_logan"
+      ],
+      "villainIds": [
+        "cassandra_nova"
+      ],
+      "teamIds": [
+        "x_men_team"
+      ],
+      "cast": [
+        {
+          "actorName": "Ryan Reynolds",
+          "characterName": "Wade Wilson / Deadpool"
+        },
+        {
+          "actorName": "Hugh Jackman",
+          "characterName": "Logan / Wolverine"
+        },
+        {
+          "actorName": "Emma Corrin",
+          "characterName": "Cassandra Nova"
+        },
+        {
+          "actorName": "Matthew Macfadyen",
+          "characterName": "Mr. Paradox"
+        },
+        {
+          "actorName": "Dafne Keen",
+          "characterName": "Laura / X-23"
+        }
+      ],
+      "trailerTitle": "Deadpool & Wolverine Official Multiverse Trailer",
+      "trailerDuration": "2:38",
+      "timelineYear": 2024,
+      "storyOrderNumber": 35,
+      "releaseOrderNumber": 34,
+      "phaseOrEra": "Phase 5 - Multiverse Saga",
+      "isTrending": true,
+      "isFeaturedHero": true,
+      "backdropResId": "img_hero_multiverse",
+      "posterColorSeed": 4293272617
+    },
+    {
+      "id": "m_spider_no_way_home",
+      "title": "Spider-Man: No Way Home",
+      "tagLine": "The Multiverse Unleashed.",
+      "overview": "With Spider-Man's identity now revealed, Peter asks Doctor Strange for help. When a spell goes wrong, dangerous foes from other worlds start to appear, forcing Peter to discover what it truly means to be Spider-Man alongside legacy heroes.",
+      "releaseYear": 2021,
+      "releaseDate": "December 17, 2021",
+      "rating": 8.9,
+      "votesCount": "890K",
+      "durationMinutes": 148,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi",
+        "Fantasy"
+      ],
+      "type": "MOVIE",
+      "universe": "MCU",
+      "characterIds": [
+        "spider_man_peter",
+        "doctor_strange"
+      ],
+      "villainIds": [
+        "green_goblin",
+        "the_joker"
+      ],
+      "teamIds": [
+        "avengers",
+        "sinister_six"
+      ],
+      "cast": [
+        {
+          "actorName": "Tom Holland",
+          "characterName": "Peter Parker / Spider-Man"
+        },
+        {
+          "actorName": "Zendaya",
+          "characterName": "MJ"
+        },
+        {
+          "actorName": "Benedict Cumberbatch",
+          "characterName": "Doctor Strange"
+        },
+        {
+          "actorName": "Tobey Maguire",
+          "characterName": "Peter Parker / Friendly Neighborhood Spider-Man"
+        },
+        {
+          "actorName": "Andrew Garfield",
+          "characterName": "Peter Parker / Amazing Spider-Man"
+        },
+        {
+          "actorName": "Willem Dafoe",
+          "characterName": "Norman Osborn / Green Goblin"
+        }
+      ],
+      "trailerTitle": "Spider-Man: No Way Home Official Trailer",
+      "trailerDuration": "3:04",
+      "timelineYear": 2024,
+      "storyOrderNumber": 32,
+      "releaseOrderNumber": 27,
+      "phaseOrEra": "Phase 4 - Multiverse Saga",
+      "isTrending": true,
+      "isFeaturedHero": false,
+      "backdropResId": "img_hero_cosmic",
+      "posterColorSeed": 4278355143
+    },
+    {
+      "id": "m_the_batman_2022",
+      "title": "The Batman",
+      "tagLine": "Unmask the truth.",
+      "overview": "In his second year of fighting crime, Batman uncovers corruption in Gotham City that connects to his own family while facing a serial killer known as the Riddler, descending into the dark underworld to protect the broken city.",
+      "releaseYear": 2022,
+      "releaseDate": "March 4, 2022",
+      "rating": 8.7,
+      "votesCount": "750K",
+      "durationMinutes": 176,
+      "genres": [
+        "Action",
+        "Crime",
+        "Drama",
+        "Mystery"
+      ],
+      "type": "MOVIE",
+      "universe": "DCU",
+      "characterIds": [
+        "batman_bruce"
+      ],
+      "villainIds": [
+        "the_riddler",
+        "the_penguin"
+      ],
+      "teamIds": [
+        "justice_league"
+      ],
+      "cast": [
+        {
+          "actorName": "Robert Pattinson",
+          "characterName": "Bruce Wayne / Batman"
+        },
+        {
+          "actorName": "Zoë Kravitz",
+          "characterName": "Selina Kyle / Catwoman"
+        },
+        {
+          "actorName": "Paul Dano",
+          "characterName": "Edward Nashton / Riddler"
+        },
+        {
+          "actorName": "Jeffrey Wright",
+          "characterName": "Lt. James Gordon"
+        },
+        {
+          "actorName": "Colin Farrell",
+          "characterName": "Oswald Cobblepot / Penguin"
+        }
+      ],
+      "trailerTitle": "The Batman Main Trailer - The Bat and The Cat",
+      "trailerDuration": "2:38",
+      "timelineYear": 2022,
+      "storyOrderNumber": 1,
+      "releaseOrderNumber": 1,
+      "phaseOrEra": "DC Elseworlds",
+      "isTrending": true,
+      "backdropResId": "img_hero_multiverse",
+      "posterColorSeed": 4279770668
+    },
+    {
+      "id": "m_spider_across_verse",
+      "title": "Spider-Man: Across the Spider-Verse",
+      "tagLine": "It's how you wear the mask that matters.",
+      "overview": "Miles Morales catapults across the Multiverse, where he encounters a team of Spider-People charged with protecting its very existence. When the heroes clash on how to handle a new threat, Miles must redefine what it means to be a hero.",
+      "releaseYear": 2023,
+      "releaseDate": "June 2, 2023",
+      "rating": 9.1,
+      "votesCount": "620K",
+      "durationMinutes": 140,
+      "genres": [
+        "Animation",
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "type": "ANIMATED_MOVIE",
+      "universe": "SPIDER_VERSE",
+      "characterIds": [
+        "spider_man_miles",
+        "spider_man_peter"
+      ],
+      "villainIds": [
+        "the_spot"
+      ],
+      "teamIds": [
+        "spider_society"
+      ],
+      "cast": [
+        {
+          "actorName": "Shameik Moore",
+          "characterName": "Miles Morales / Spider-Man"
+        },
+        {
+          "actorName": "Hailee Steinfeld",
+          "characterName": "Gwen Stacy / Spider-Woman"
+        },
+        {
+          "actorName": "Oscar Isaac",
+          "characterName": "Miguel O'Hara / Spider-Man 2099"
+        },
+        {
+          "actorName": "Jake Johnson",
+          "characterName": "Peter B. Parker"
+        },
+        {
+          "actorName": "Daniel Kaluuya",
+          "characterName": "Hobie Brown / Spider-Punk"
+        }
+      ],
+      "trailerTitle": "Spider-Man: Across the Spider-Verse Official Trailer",
+      "trailerDuration": "2:45",
+      "timelineYear": 2023,
+      "storyOrderNumber": 2,
+      "releaseOrderNumber": 2,
+      "phaseOrEra": "Spider-Verse Saga",
+      "isTrending": true,
+      "backdropResId": "img_hero_cosmic",
+      "posterColorSeed": 4294901887
+    },
+    {
+      "id": "m_avengers_endgame",
+      "title": "Avengers: Endgame",
+      "tagLine": "Part of the journey is the end.",
+      "overview": "After the devastating events of Infinity War, the universe is in ruins. With the help of remaining allies, the Avengers assemble once more to reverse Thanos' actions and restore balance to the universe.",
+      "releaseYear": 2019,
+      "releaseDate": "April 26, 2019",
+      "rating": 9.2,
+      "votesCount": "1.2M",
+      "durationMinutes": 181,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Sci-Fi"
+      ],
+      "type": "MOVIE",
+      "universe": "MCU",
+      "characterIds": [
+        "iron_man",
+        "captain_america",
+        "thor",
+        "doctor_strange",
+        "spider_man_peter"
+      ],
+      "villainIds": [
+        "thanos"
+      ],
+      "teamIds": [
+        "avengers",
+        "guardians_galaxy"
+      ],
+      "cast": [
+        {
+          "actorName": "Robert Downey Jr.",
+          "characterName": "Tony Stark / Iron Man"
+        },
+        {
+          "actorName": "Chris Evans",
+          "characterName": "Steve Rogers / Captain America"
+        },
+        {
+          "actorName": "Mark Ruffalo",
+          "characterName": "Bruce Banner / Hulk"
+        },
+        {
+          "actorName": "Chris Hemsworth",
+          "characterName": "Thor"
+        },
+        {
+          "actorName": "Scarlett Johansson",
+          "characterName": "Natasha Romanoff / Black Widow"
+        },
+        {
+          "actorName": "Josh Brolin",
+          "characterName": "Thanos"
+        }
+      ],
+      "trailerTitle": "Avengers: Endgame Official Trailer - To the End",
+      "trailerDuration": "2:26",
+      "timelineYear": 2023,
+      "storyOrderNumber": 23,
+      "releaseOrderNumber": 22,
+      "phaseOrEra": "Phase 3 - Infinity Saga Climax",
+      "isTrending": true,
+      "backdropResId": "img_hero_multiverse",
+      "posterColorSeed": 4288499421
+    },
+    {
+      "id": "m_superman_2025",
+      "title": "Superman (2025)",
+      "tagLine": "Look up in the sky.",
+      "overview": "James Gunn's DCU launch follows Superman as he reconciles his Kryptonian heritage with his human upbringing in Smallville, representing truth, justice and the American way in a world that views kindness as old-fashioned.",
+      "releaseYear": 2025,
+      "releaseDate": "July 11, 2025",
+      "rating": 9,
+      "votesCount": "Anticipated",
+      "durationMinutes": 145,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi",
+        "Drama"
+      ],
+      "type": "MOVIE",
+      "universe": "DCU",
+      "characterIds": [
+        "superman_clark"
+      ],
+      "villainIds": [
+        "lex_luthor"
+      ],
+      "teamIds": [
+        "justice_league"
+      ],
+      "cast": [
+        {
+          "actorName": "David Corenswet",
+          "characterName": "Clark Kent / Superman"
+        },
+        {
+          "actorName": "Rachel Brosnahan",
+          "characterName": "Lois Lane"
+        },
+        {
+          "actorName": "Nicholas Hoult",
+          "characterName": "Lex Luthor"
+        },
+        {
+          "actorName": "Nathan Fillion",
+          "characterName": "Guy Gardner / Green Lantern"
+        },
+        {
+          "actorName": "Isabela Merced",
+          "characterName": "Hawkgirl"
+        }
+      ],
+      "trailerTitle": "Superman DCU First Look Teaser",
+      "trailerDuration": "2:15",
+      "timelineYear": 2025,
+      "storyOrderNumber": 1,
+      "releaseOrderNumber": 1,
+      "phaseOrEra": "DCU Chapter 1: Gods and Monsters",
+      "isUpcoming": true,
+      "backdropResId": "img_hero_cosmic",
+      "posterColorSeed": 4278236376
+    },
+    {
+      "id": "s_xmen_97",
+      "title": "X-Men '97",
+      "tagLine": "To me, my X-Men.",
+      "overview": "A band of mutants use their uncanny gifts to protect a world that hates and fears them, challenged like never before as they face a dangerous and unexpected new future following the loss of Professor X.",
+      "releaseYear": 2024,
+      "releaseDate": "March 20, 2024",
+      "rating": 9.3,
+      "votesCount": "95K",
+      "durationMinutes": 35,
+      "genres": [
+        "Animation",
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "type": "ANIMATED_SERIES",
+      "universe": "ANIMATED_MARVEL",
+      "characterIds": [
+        "wolverine_logan",
+        "magneto"
+      ],
+      "villainIds": [
+        "bastion",
+        "mister_sinister"
+      ],
+      "teamIds": [
+        "x_men_team"
+      ],
+      "cast": [
+        {
+          "actorName": "Cal Dodd",
+          "characterName": "Logan / Wolverine"
+        },
+        {
+          "actorName": "Ray Chase",
+          "characterName": "Scott Summers / Cyclops"
+        },
+        {
+          "actorName": "Matthew Waterson",
+          "characterName": "Erik Lehnsherr / Magneto"
+        },
+        {
+          "actorName": "Lenore Zann",
+          "characterName": "Rogue"
+        },
+        {
+          "actorName": "Alison Sealy-Smith",
+          "characterName": "Ororo Munroe / Storm"
+        }
+      ],
+      "trailerTitle": "Marvel Animation's X-Men '97 Official Trailer",
+      "trailerDuration": "1:52",
+      "timelineYear": 1997,
+      "storyOrderNumber": 1,
+      "releaseOrderNumber": 1,
+      "phaseOrEra": "Animated Marvel Revivals",
+      "seasonsCount": 1,
+      "episodesCount": 10,
+      "episodes": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 1,
+          "title": "To Me, My X-Men",
+          "runtimeMinutes": 32,
+          "airDate": "Mar 20, 2024",
+          "rating": 9,
+          "synopsis": "The X-Men take on Friends of Humanity when mutant-hunting Sentinels resurface."
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 2,
+          "title": "Mutant Liberation Begins",
+          "runtimeMinutes": 34,
+          "airDate": "Mar 20, 2024",
+          "rating": 9.2,
+          "synopsis": "Magneto faces the UN trial while rogue mutant factions question his leadership."
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 5,
+          "title": "Remember It",
+          "runtimeMinutes": 36,
+          "airDate": "Apr 10, 2024",
+          "rating": 9.8,
+          "synopsis": "Genosha prepares to join the UN before an unprecedented tragedy strikes the mutant nation."
+        }
+      ],
+      "backdropResId": "img_hero_multiverse",
+      "posterColorSeed": 4294286859
+    },
+    {
+      "id": "s_loki_series",
+      "title": "Loki",
+      "tagLine": "TVA: For all time. Always.",
+      "overview": "The mercurial villain Loki resumes his role as the God of Mischief in a new series that takes place after the events of Avengers: Endgame, confronting the Time Variance Authority and the Sacred Timeline.",
+      "releaseYear": 2021,
+      "releaseDate": "June 9, 2021",
+      "rating": 8.8,
+      "votesCount": "380K",
+      "durationMinutes": 52,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy",
+        "Sci-Fi"
+      ],
+      "type": "TV_SHOW",
+      "universe": "MCU",
+      "characterIds": [
+        "loki"
+      ],
+      "villainIds": [
+        "he_who_remains"
+      ],
+      "teamIds": [
+        "tva"
+      ],
+      "cast": [
+        {
+          "actorName": "Tom Hiddleston",
+          "characterName": "Loki Laufeyson"
+        },
+        {
+          "actorName": "Owen Wilson",
+          "characterName": "Mobius M. Mobius"
+        },
+        {
+          "actorName": "Sophia Di Martino",
+          "characterName": "Sylvie"
+        },
+        {
+          "actorName": "Gugu Mbatha-Raw",
+          "characterName": "Ravonna Renslayer"
+        },
+        {
+          "actorName": "Jonathan Majors",
+          "characterName": "He Who Remains / Kang"
+        }
+      ],
+      "trailerTitle": "Marvel Studios' Loki Official Trailer",
+      "trailerDuration": "2:16",
+      "timelineYear": 2023,
+      "storyOrderNumber": 24,
+      "releaseOrderNumber": 25,
+      "phaseOrEra": "Phase 4 & 5 - Multiverse Saga",
+      "seasonsCount": 2,
+      "episodesCount": 12,
+      "episodes": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 1,
+          "title": "Glorious Purpose",
+          "runtimeMinutes": 51,
+          "airDate": "Jun 9, 2021",
+          "rating": 8.8,
+          "synopsis": "Loki is apprehended by the TVA and learns the true nature of the Sacred Timeline."
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 6,
+          "title": "Glorious Purpose (Finale)",
+          "runtimeMinutes": 56,
+          "airDate": "Nov 9, 2023",
+          "rating": 9.6,
+          "synopsis": "Loki realizes his true destiny as the God of Stories holding the multiverse together."
+        }
+      ],
+      "backdropResId": "img_hero_cosmic",
+      "posterColorSeed": 4278248959
+    },
+    {
+      "id": "s_batman_tas",
+      "title": "Batman: The Animated Series",
+      "tagLine": "The definitive Dark Knight legend.",
+      "overview": "The Dark Knight fights crime in Gotham City with occasional help from Robin and Batgirl in this iconic noir masterpiece rendered on black paper that defined superhero storytelling forever.",
+      "releaseYear": 1992,
+      "releaseDate": "September 5, 1992",
+      "rating": 9.4,
+      "votesCount": "180K",
+      "durationMinutes": 22,
+      "genres": [
+        "Animation",
+        "Action",
+        "Crime",
+        "Mystery",
+        "Noir"
+      ],
+      "type": "ANIMATED_SERIES",
+      "universe": "ANIMATED_DC",
+      "characterIds": [
+        "batman_bruce"
+      ],
+      "villainIds": [
+        "the_joker",
+        "mr_freeze",
+        "two_face"
+      ],
+      "teamIds": [
+        "justice_league"
+      ],
+      "cast": [
+        {
+          "actorName": "Kevin Conroy",
+          "characterName": "Bruce Wayne / Batman"
+        },
+        {
+          "actorName": "Mark Hamill",
+          "characterName": "The Joker"
+        },
+        {
+          "actorName": "Arleen Sorkin",
+          "characterName": "Harley Quinn"
+        },
+        {
+          "actorName": "Loren Lester",
+          "characterName": "Dick Grayson / Robin"
+        }
+      ],
+      "trailerTitle": "Batman: The Animated Series Remastered Trailer",
+      "trailerDuration": "1:40",
+      "timelineYear": 1992,
+      "storyOrderNumber": 1,
+      "releaseOrderNumber": 1,
+      "phaseOrEra": "DCAU Original Era",
+      "seasonsCount": 4,
+      "episodesCount": 85,
+      "episodes": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 14,
+          "title": "Heart of Ice",
+          "runtimeMinutes": 22,
+          "airDate": "Sep 7, 1992",
+          "rating": 9.7,
+          "synopsis": "The tragic origin of Mr. Freeze, winning the Emmy Award for Daytime Animation."
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 32,
+          "title": "Beware the Gray Ghost",
+          "runtimeMinutes": 22,
+          "airDate": "Nov 4, 1992",
+          "rating": 9.3,
+          "synopsis": "Batman teams up with his childhood television hero to solve a string of mad bombings."
+        }
+      ],
+      "backdropResId": "img_hero_multiverse",
+      "posterColorSeed": 4278482674
+    },
+    {
+      "id": "m_the_dark_knight",
+      "title": "The Dark Knight",
+      "tagLine": "Why so serious?",
+      "overview": "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.",
+      "releaseYear": 2008,
+      "releaseDate": "July 18, 2008",
+      "rating": 9.5,
+      "votesCount": "2.8M",
+      "durationMinutes": 152,
+      "genres": [
+        "Action",
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "type": "MOVIE",
+      "universe": "DCU",
+      "characterIds": [
+        "batman_bruce"
+      ],
+      "villainIds": [
+        "the_joker",
+        "two_face"
+      ],
+      "teamIds": [],
+      "cast": [
+        {
+          "actorName": "Christian Bale",
+          "characterName": "Bruce Wayne / Batman"
+        },
+        {
+          "actorName": "Heath Ledger",
+          "characterName": "The Joker"
+        },
+        {
+          "actorName": "Aaron Eckhart",
+          "characterName": "Harvey Dent / Two-Face"
+        },
+        {
+          "actorName": "Michael Caine",
+          "characterName": "Alfred Pennyworth"
+        },
+        {
+          "actorName": "Gary Oldman",
+          "characterName": "Lt. Jim Gordon"
+        },
+        {
+          "actorName": "Morgan Freeman",
+          "characterName": "Lucius Fox"
+        }
+      ],
+      "trailerTitle": "The Dark Knight Legendary Theatrical Trailer",
+      "trailerDuration": "2:30",
+      "timelineYear": 2008,
+      "storyOrderNumber": 2,
+      "releaseOrderNumber": 2,
+      "phaseOrEra": "The Dark Knight Trilogy",
+      "isTrending": true,
+      "backdropResId": "img_hero_cosmic",
+      "posterColorSeed": 4288499421
+    },
+    {
+      "id": "m_iron_man_2008",
+      "title": "Iron Man",
+      "tagLine": "Heroes are made, not born.",
+      "overview": "After being held captive in an Afghan cave, billionaire engineer Tony Stark creates a unique weaponized suit of armor to fight evil, kicking off the entire Marvel Cinematic Universe.",
+      "releaseYear": 2008,
+      "releaseDate": "May 2, 2008",
+      "rating": 8.7,
+      "votesCount": "1.1M",
+      "durationMinutes": 126,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "type": "MOVIE",
+      "universe": "MCU",
+      "characterIds": [
+        "iron_man"
+      ],
+      "villainIds": [
+        "obadiah_stane"
+      ],
+      "teamIds": [
+        "avengers"
+      ],
+      "cast": [
+        {
+          "actorName": "Robert Downey Jr.",
+          "characterName": "Tony Stark / Iron Man"
+        },
+        {
+          "actorName": "Gwyneth Paltrow",
+          "characterName": "Pepper Potts"
+        },
+        {
+          "actorName": "Jeff Bridges",
+          "characterName": "Obadiah Stane / Iron Monger"
+        },
+        {
+          "actorName": "Terrence Howard",
+          "characterName": "James Rhodes"
+        }
+      ],
+      "trailerTitle": "Iron Man (2008) First Ever MCU Trailer",
+      "trailerDuration": "2:20",
+      "timelineYear": 2010,
+      "storyOrderNumber": 3,
+      "releaseOrderNumber": 1,
+      "phaseOrEra": "Phase 1 - Avengers Assembled",
+      "backdropResId": "img_hero_multiverse",
+      "posterColorSeed": 4294955366
+    },
+    {
+      "id": "m_logan",
+      "title": "Logan",
+      "tagLine": "His time has come.",
+      "overview": "In a future where mutants are nearly extinct, an aging and weary Logan leads a quiet life on the Mexican border caring for an ailing Professor X. But his attempts to hide from the world are upended when a young mutant closely resembling him arrives.",
+      "releaseYear": 2017,
+      "releaseDate": "March 3, 2017",
+      "rating": 9.1,
+      "votesCount": "850K",
+      "durationMinutes": 137,
+      "genres": [
+        "Action",
+        "Drama",
+        "Sci-Fi",
+        "Thriller"
+      ],
+      "type": "MOVIE",
+      "universe": "X_MEN",
+      "characterIds": [
+        "wolverine_logan"
+      ],
+      "villainIds": [
+        "donald_pierce",
+        "x_24"
+      ],
+      "teamIds": [
+        "x_men_team"
+      ],
+      "cast": [
+        {
+          "actorName": "Hugh Jackman",
+          "characterName": "Logan / Wolverine"
+        },
+        {
+          "actorName": "Patrick Stewart",
+          "characterName": "Charles Xavier / Professor X"
+        },
+        {
+          "actorName": "Dafne Keen",
+          "characterName": "Laura / X-23"
+        },
+        {
+          "actorName": "Boyd Holbrook",
+          "characterName": "Donald Pierce"
+        }
+      ],
+      "trailerTitle": "Logan Official 'Hurt' Trailer",
+      "trailerDuration": "1:47",
+      "timelineYear": 2029,
+      "storyOrderNumber": 13,
+      "releaseOrderNumber": 10,
+      "phaseOrEra": "X-Men Future Era",
+      "backdropResId": "img_hero_cosmic",
+      "posterColorSeed": 4294286859
+    },
+    {
+      "id": "m_avengers_secret_wars",
+      "title": "Avengers: Secret Wars",
+      "tagLine": "The ultimate multiverse convergence.",
+      "overview": "The culmination of the Multiverse Saga brings together heroes from every dimension, reality, and timeline to battle an omnipotent threat and save all existence on Battleworld.",
+      "releaseYear": 2027,
+      "releaseDate": "May 7, 2027",
+      "rating": 9.5,
+      "votesCount": "Anticipated",
+      "durationMinutes": 185,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi",
+        "Multiverse"
+      ],
+      "type": "MOVIE",
+      "universe": "MCU",
+      "characterIds": [
+        "spider_man_peter",
+        "wolverine_logan",
+        "deadpool_wade",
+        "doctor_strange",
+        "thor"
+      ],
+      "villainIds": [
+        "doctor_doom"
+      ],
+      "teamIds": [
+        "avengers",
+        "x_men_team",
+        "spider_society"
+      ],
+      "cast": [
+        {
+          "actorName": "Robert Downey Jr.",
+          "characterName": "Doctor Victor von Doom"
+        },
+        {
+          "actorName": "Ryan Reynolds",
+          "characterName": "Wade Wilson / Deadpool"
+        },
+        {
+          "actorName": "Hugh Jackman",
+          "characterName": "Logan / Wolverine"
+        },
+        {
+          "actorName": "Tom Holland",
+          "characterName": "Peter Parker / Spider-Man"
+        },
+        {
+          "actorName": "Benedict Cumberbatch",
+          "characterName": "Doctor Strange"
+        }
+      ],
+      "trailerTitle": "Avengers: Secret Wars Teaser Reveal",
+      "trailerDuration": "2:10",
+      "timelineYear": 2027,
+      "storyOrderNumber": 40,
+      "releaseOrderNumber": 38,
+      "phaseOrEra": "Phase 6 - Multiverse Saga Finale",
+      "isUpcoming": true,
+      "backdropResId": "img_hero_multiverse",
+      "posterColorSeed": 4288499421
+    }
+  ]
+}

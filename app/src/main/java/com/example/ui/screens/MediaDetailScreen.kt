@@ -65,8 +65,8 @@ import com.example.ui.theme.BackgroundDark
 import com.example.ui.theme.CardStrokeSubtle
 import com.example.ui.theme.GlassWhite10
 import com.example.ui.theme.GlassWhite5
-import com.example.ui.theme.PrimaryCyan
-import com.example.ui.theme.SecondaryPurple
+import com.example.ui.theme.AccentPrimary
+import com.example.ui.theme.AccentViolet
 import com.example.ui.theme.SurfaceDark
 import com.example.ui.theme.SurfaceElevated
 import com.example.ui.theme.SurfaceVariantDark
@@ -83,7 +83,8 @@ fun MediaDetailScreen(
     onNavigateToCharacter: (String) -> Unit,
     onNavigateToMedia: (String) -> Unit
 ) {
-    val media = viewModel.allMedia.find { it.id == mediaId }
+    val catalog by viewModel.catalog.collectAsState()
+    val media = catalog.media.find { it.id == mediaId }
     val watchItems by viewModel.watchItems.collectAsState()
     val watchEntity = watchItems.find { it.mediaId == mediaId }
 
@@ -105,7 +106,7 @@ fun MediaDetailScreen(
     }
 
     val universeColor = getUniverseColor(media.universe)
-    val relatedMedia = viewModel.allMedia.filter { it.universe == media.universe && it.id != media.id }
+    val relatedMedia = catalog.media.filter { it.universe == media.universe && it.id != media.id }
 
     LazyColumn(
         modifier = Modifier
@@ -200,7 +201,7 @@ fun MediaDetailScreen(
                         .align(Alignment.Center)
                         .size(68.dp)
                         .clip(CircleShape)
-                        .background(PrimaryCyan.copy(alpha = 0.9f))
+                        .background(AccentPrimary.copy(alpha = 0.9f))
                         .clickable { viewModel.showTrailer(media) },
                     contentAlignment = Alignment.Center
                 ) {
@@ -245,7 +246,7 @@ fun MediaDetailScreen(
                             Text(
                                 text = media.phaseOrEra,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = PrimaryCyan,
+                                color = AccentPrimary,
                                 fontWeight = FontWeight.Bold
                             )
                         }
@@ -273,7 +274,7 @@ fun MediaDetailScreen(
                     Text(
                         text = media.tagLine,
                         style = MaterialTheme.typography.titleMedium,
-                        color = PrimaryCyan,
+                        color = AccentPrimary,
                         fontWeight = FontWeight.Bold,
                         fontStyle = androidx.compose.ui.text.font.FontStyle.Italic
                     )
@@ -338,7 +339,7 @@ fun MediaDetailScreen(
                             viewModel.setWatchStatus(media.id, next)
                         },
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = if (isInWatchlist) PrimaryCyan else SurfaceElevated,
+                            containerColor = if (isInWatchlist) AccentPrimary else SurfaceElevated,
                             contentColor = if (isInWatchlist) BackgroundDark else TextPrimary
                         ),
                         shape = RoundedCornerShape(12.dp),
@@ -365,7 +366,7 @@ fun MediaDetailScreen(
                             viewModel.setWatchStatus(media.id, next)
                         },
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = if (isWatched) PrimaryCyan else SurfaceElevated,
+                            containerColor = if (isWatched) AccentPrimary else SurfaceElevated,
                             contentColor = if (isWatched) BackgroundDark else TextPrimary
                         ),
                         shape = RoundedCornerShape(12.dp),
@@ -485,7 +486,7 @@ fun MediaDetailScreen(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text("TIMELINE YEAR", color = TextTertiary, style = MaterialTheme.typography.labelSmall)
-                            Text("${media.timelineYear} A.D.", color = PrimaryCyan, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Black)
+                            Text("${media.timelineYear} A.D.", color = AccentPrimary, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Black)
                         }
                         if (media.boxOffice.isNotEmpty()) {
                             Row(
@@ -519,7 +520,7 @@ fun MediaDetailScreen(
                 horizontalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 items(media.cast) { castMember ->
-                    val linkedChar = viewModel.allCharacters.find { it.name == castMember.characterName || it.realName == castMember.characterName }
+                    val linkedChar = catalog.characters.find { it.name == castMember.characterName || it.realName == castMember.characterName }
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier
@@ -535,7 +536,7 @@ fun MediaDetailScreen(
                                 .size(64.dp)
                                 .clip(CircleShape)
                                 .background(SurfaceElevated)
-                                .border(1.5.dp, PrimaryCyan, CircleShape),
+                                .border(1.5.dp, AccentPrimary, CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
                             Image(
@@ -586,9 +587,7 @@ fun MediaDetailScreen(
                             MediaCard(
                                 media = rel,
                                 onClick = { onNavigateToMedia(rel.id) },
-                                cardWidth = 140,
-                                cardHeight = 190
-                            )
+                                cardWidth = 140)
                         }
                     }
                 }

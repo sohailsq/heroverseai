@@ -67,8 +67,8 @@ import com.example.ui.theme.BackgroundDark
 import com.example.ui.theme.CardStrokeSubtle
 import com.example.ui.theme.GlassWhite10
 import com.example.ui.theme.GlassWhite5
-import com.example.ui.theme.PrimaryCyan
-import com.example.ui.theme.SecondaryPurple
+import com.example.ui.theme.AccentPrimary
+import com.example.ui.theme.AccentViolet
 import com.example.ui.theme.SurfaceDark
 import com.example.ui.theme.SurfaceElevated
 import com.example.ui.theme.SurfaceVariantDark
@@ -82,10 +82,12 @@ import com.example.ui.viewmodel.UserStats
 fun WatchlistScreen(
     viewModel: HeroVerseViewModel,
     onNavigateToMedia: (String) -> Unit,
-    onNavigateToDiscover: () -> Unit
+    onNavigateToDiscover: () -> Unit,
+    onRequestSignIn: () -> Unit
 ) {
+    val catalog by viewModel.catalog.collectAsState()
     val watchItems by viewModel.watchItems.collectAsState()
-    val allMedia = viewModel.allMedia
+    val allMedia = catalog.media
     val stats by viewModel.userStats.collectAsState()
     val achievements by viewModel.achievements.collectAsState()
     val filterStatus by viewModel.watchlistFilter.collectAsState()
@@ -115,7 +117,7 @@ fun WatchlistScreen(
                 Text(
                     text = "PERSONAL VAULT",
                     style = MaterialTheme.typography.labelSmall,
-                    color = PrimaryCyan,
+                    color = AccentPrimary,
                     fontWeight = FontWeight.Black,
                     letterSpacing = 2.sp
                 )
@@ -154,7 +156,7 @@ fun WatchlistScreen(
                     Text(
                         text = "$unlockedCount / ${achievements.size} UNLOCKED",
                         style = MaterialTheme.typography.labelSmall,
-                        color = PrimaryCyan,
+                        color = AccentPrimary,
                         fontWeight = FontWeight.Black
                     )
                 }
@@ -267,7 +269,7 @@ private fun StatsDashboard(stats: UserStats) {
                 .fillMaxWidth()
                 .background(
                     Brush.radialGradient(
-                        colors = listOf(PrimaryCyan.copy(alpha = 0.12f), Color.Transparent),
+                        colors = listOf(AccentPrimary.copy(alpha = 0.12f), Color.Transparent),
                         radius = 400f
                     )
                 )
@@ -281,7 +283,7 @@ private fun StatsDashboard(stats: UserStats) {
                 Text(
                     text = "WATCH TRACKER SUMMARY",
                     style = MaterialTheme.typography.labelSmall,
-                    color = PrimaryCyan,
+                    color = AccentPrimary,
                     fontWeight = FontWeight.Black,
                     letterSpacing = 1.sp
                 )
@@ -314,7 +316,7 @@ private fun StatItem(title: String, value: String, icon: androidx.compose.ui.gra
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = PrimaryCyan,
+            tint = AccentPrimary,
             modifier = Modifier.size(18.dp)
         )
         Spacer(modifier = Modifier.height(4.dp))
@@ -345,7 +347,7 @@ private fun AchievementCard(badge: AchievementBadge) {
             .width(170.dp)
             .border(
                 1.dp,
-                if (badge.isUnlocked) PrimaryCyan.copy(alpha = 0.5f) else CardStrokeSubtle,
+                if (badge.isUnlocked) AccentPrimary.copy(alpha = 0.5f) else CardStrokeSubtle,
                 RoundedCornerShape(18.dp)
             )
     ) {
@@ -359,13 +361,13 @@ private fun AchievementCard(badge: AchievementBadge) {
                     modifier = Modifier
                         .size(36.dp)
                         .clip(CircleShape)
-                        .background(if (badge.isUnlocked) PrimaryCyan.copy(alpha = 0.2f) else GlassWhite5),
+                        .background(if (badge.isUnlocked) AccentPrimary.copy(alpha = 0.2f) else GlassWhite5),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = if (badge.isUnlocked) Icons.Rounded.WorkspacePremium else Icons.Rounded.AutoAwesome,
                         contentDescription = null,
-                        tint = if (badge.isUnlocked) PrimaryCyan else TextTertiary,
+                        tint = if (badge.isUnlocked) AccentPrimary else TextTertiary,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -374,7 +376,7 @@ private fun AchievementCard(badge: AchievementBadge) {
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(6.dp))
-                            .background(PrimaryCyan)
+                            .background(AccentPrimary)
                             .padding(horizontal = 6.dp, vertical = 2.dp)
                     ) {
                         Text(
@@ -416,7 +418,7 @@ private fun AchievementCard(badge: AchievementBadge) {
                     .fillMaxWidth()
                     .height(4.dp)
                     .clip(RoundedCornerShape(2.dp)),
-                color = PrimaryCyan,
+                color = AccentPrimary,
                 trackColor = SurfaceDark
             )
         }
@@ -497,7 +499,7 @@ private fun WatchlistRowCard(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(6.dp))
-                            .background(PrimaryCyan.copy(alpha = 0.2f))
+                            .background(AccentPrimary.copy(alpha = 0.2f))
                             .clickable {
                                 val next = when (entity.watchStatus) {
                                     WatchStatus.PLAN_TO_WATCH.name -> WatchStatus.WATCHING
@@ -511,7 +513,7 @@ private fun WatchlistRowCard(
                         Text(
                             text = entity.watchStatus.replace("_", " "),
                             style = MaterialTheme.typography.labelSmall,
-                            color = PrimaryCyan,
+                            color = AccentPrimary,
                             fontWeight = FontWeight.Black,
                             fontSize = 9.sp
                         )
@@ -561,7 +563,7 @@ private fun WatchlistRowCard(
                     Icon(
                         imageVector = Icons.Rounded.Edit,
                         contentDescription = "Rate",
-                        tint = PrimaryCyan,
+                        tint = AccentPrimary,
                         modifier = Modifier.size(16.dp)
                     )
                 }

@@ -1,7 +1,9 @@
 package com.example.ui.components
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -17,7 +19,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.Home
@@ -33,19 +34,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.example.ui.theme.BackgroundDark
+import com.example.ui.theme.AccentPrimary
 import com.example.ui.theme.CardStrokeSubtle
-import com.example.ui.theme.PrimaryCyan
-import com.example.ui.theme.SurfaceDark
-import com.example.ui.theme.TextPrimary
-import com.example.ui.theme.TextSecondary
+import com.example.ui.theme.SurfaceElevated
 import com.example.ui.theme.TextTertiary
 
 enum class NavTab(
@@ -54,89 +55,112 @@ enum class NavTab(
     val icon: ImageVector,
     val testTag: String
 ) {
-    HOME("home", "HOME", Icons.Rounded.Home, "nav_tab_home"),
-    DISCOVER("discover", "SEARCH", Icons.Rounded.Search, "nav_tab_discover"),
-    CHARACTERS("characters", "HEROES", Icons.Rounded.Shield, "nav_tab_characters"),
-    TIMELINE("timeline", "TIMELINE", Icons.Rounded.Timeline, "nav_tab_timeline"),
-    WATCHLIST("watchlist", "SAVED", Icons.Rounded.Bookmark, "nav_tab_watchlist")
+    HOME("home", "Home", Icons.Rounded.Home, "nav_tab_home"),
+    DISCOVER("discover", "Search", Icons.Rounded.Search, "nav_tab_discover"),
+    CHARACTERS("characters", "Heroes", Icons.Rounded.Shield, "nav_tab_characters"),
+    TIMELINE("timeline", "Timeline", Icons.Rounded.Timeline, "nav_tab_timeline"),
+    WATCHLIST("watchlist", "Vault", Icons.Rounded.Bookmark, "nav_tab_watchlist")
 }
 
+/**
+ * Floating navigation pill.
+ *
+ * Replaces the old full-width docked bar. Detaching the chrome from the screen
+ * edge lets content scroll underneath it and makes the app read as layered
+ * rather than boxed. The active tab expands to reveal its label, so only one
+ * label is ever competing for attention.
+ */
 @Composable
 fun BottomNavBar(
     currentRoute: String,
     onTabSelected: (NavTab) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val haptics = LocalHapticFeedback.current
+
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .background(
-                Brush.verticalGradient(
-                    listOf(
-                        SurfaceDark.copy(alpha = 0.85f),
-                        BackgroundDark
-                    )
-                )
-            )
-            .border(1.dp, CardStrokeSubtle, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-            .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
             .navigationBarsPadding()
-            .testTag("bottom_navigation_bar")
+            .padding(horizontal = 16.dp, vertical = 12.dp)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 10.dp),
-            horizontalArrangement = Arrangement.SpaceAround,
+                .clip(CircleShape)
+                .background(SurfaceElevated.copy(alpha = 0.97f))
+                .border(1.dp, CardStrokeSubtle, CircleShape)
+                .padding(horizontal = 6.dp, vertical = 7.dp)
+                .testTag("bottom_navigation_bar"),
+            horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
             NavTab.entries.forEach { tab ->
-                val isSelected = currentRoute == tab.route
-                val tintColor by animateColorAsState(
-                    targetValue = if (isSelected) PrimaryCyan else TextTertiary,
-                    animationSpec = tween(250),
-                    label = "tab_color"
-                )
-
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(12.dp))
-                        .clickable(
-                            interactionSource = remember { MutableInteractionSource() },
-                            indication = null
-                        ) { onTabSelected(tab) }
-                        .padding(horizontal = 8.dp, vertical = 4.dp)
-                        .testTag(tab.testTag)
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(36.dp)
-                            .clip(CircleShape)
-                            .background(if (isSelected) PrimaryCyan.copy(alpha = 0.15f) else Color.Transparent),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = tab.icon,
-                            contentDescription = tab.title,
-                            tint = tintColor,
-                            modifier = Modifier.size(22.dp)
-                        )
+                NavPill(
+                    tab = tab,
+                    selected = currentRoute == tab.route,
+                    onClick = {
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onTabSelected(tab)
                     }
-
-                    Spacer(modifier = Modifier.height(2.dp))
-
-                    Text(
-                        text = tab.title,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = tintColor,
-                        fontWeight = if (isSelected) FontWeight.Black else FontWeight.Bold,
-                        fontSize = 9.sp,
-                        letterSpacing = 1.0.sp
-                    )
-                }
+                )
             }
+        }
+    }
+}
+
+@Composable
+private fun NavPill(
+    tab: NavTab,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    val horizontalPadding by animateDpAsState(
+        targetValue = if (selected) 14.dp else 12.dp,
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+        label = "pill_padding"
+    )
+    val iconScale by animateFloatAsState(
+        targetValue = if (selected) 1.08f else 1f,
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+        label = "pill_icon_scale"
+    )
+
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier
+            .clip(CircleShape)
+            .background(if (selected) AccentPrimary.copy(alpha = 0.15f) else Color.Transparent)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onClick
+            )
+            .padding(horizontal = horizontalPadding, vertical = 8.dp)
+            .semantics {
+                this.selected = selected
+                contentDescription = tab.title
+            }
+            .testTag(tab.testTag)
+    ) {
+        Icon(
+            imageVector = tab.icon,
+            contentDescription = null,
+            tint = if (selected) AccentPrimary else TextTertiary,
+            modifier = Modifier
+                .size(21.dp)
+                .scale(iconScale)
+        )
+        if (selected) {
+            Spacer(Modifier.height(3.dp))
+            Text(
+                text = tab.title.uppercase(),
+                style = MaterialTheme.typography.labelSmall,
+                color = AccentPrimary
+            )
+        } else {
+            // Reserve the label's height so icons never shift vertically on select.
+            Spacer(Modifier.height(15.dp))
         }
     }
 }

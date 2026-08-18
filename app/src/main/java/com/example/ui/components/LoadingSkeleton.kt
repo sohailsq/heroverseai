@@ -38,7 +38,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.example.ui.theme.PrimaryCyan
+import com.example.ui.theme.AccentPrimary
 import com.example.ui.theme.SurfaceElevated
 import com.example.ui.theme.SurfaceVariantDark
 import com.example.ui.theme.TextPrimary
@@ -131,7 +131,7 @@ fun EmptyState(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = PrimaryCyan,
+                tint = AccentPrimary,
                 modifier = Modifier.size(40.dp)
             )
         }
@@ -154,7 +154,7 @@ fun EmptyState(
             Spacer(modifier = Modifier.height(20.dp))
             Button(
                 onClick = onActionClick,
-                colors = ButtonDefaults.buttonColors(containerColor = PrimaryCyan),
+                colors = ButtonDefaults.buttonColors(containerColor = AccentPrimary),
                 shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.testTag("empty_state_action_btn")
             ) {

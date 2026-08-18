@@ -59,8 +59,8 @@ import com.example.ui.theme.BackgroundDark
 import com.example.ui.theme.CardStrokeSubtle
 import com.example.ui.theme.GlassWhite10
 import com.example.ui.theme.GlassWhite5
-import com.example.ui.theme.PrimaryCyan
-import com.example.ui.theme.SecondaryPurple
+import com.example.ui.theme.AccentPrimary
+import com.example.ui.theme.AccentViolet
 import com.example.ui.theme.SurfaceDark
 import com.example.ui.theme.SurfaceElevated
 import com.example.ui.theme.SurfaceVariantDark
@@ -95,7 +95,7 @@ fun TimelineScreen(
             Text(
                 text = "CONTINUITY & SAGAS",
                 style = MaterialTheme.typography.labelSmall,
-                color = PrimaryCyan,
+                color = AccentPrimary,
                 fontWeight = FontWeight.Black,
                 letterSpacing = 2.sp
             )
@@ -122,7 +122,7 @@ fun TimelineScreen(
                     modifier = Modifier
                         .weight(1f)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(if (isChronological) PrimaryCyan else Color.Transparent)
+                        .background(if (isChronological) AccentPrimary else Color.Transparent)
                         .clickable { if (!isChronological) viewModel.toggleTimelineOrder() }
                         .padding(vertical = 10.dp),
                     contentAlignment = Alignment.Center
@@ -140,7 +140,7 @@ fun TimelineScreen(
                     modifier = Modifier
                         .weight(1f)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(if (!isChronological) PrimaryCyan else Color.Transparent)
+                        .background(if (!isChronological) AccentPrimary else Color.Transparent)
                         .clickable { if (isChronological) viewModel.toggleTimelineOrder() }
                         .padding(vertical = 10.dp),
                     contentAlignment = Alignment.Center
@@ -227,10 +227,10 @@ private fun TimelineNodeRow(
                 modifier = Modifier
                     .size(26.dp)
                     .clip(CircleShape)
-                    .background(if (isWatched) PrimaryCyan else SurfaceElevated)
+                    .background(if (isWatched) AccentPrimary else SurfaceElevated)
                     .border(
                         2.dp,
-                        if (isWatched) PrimaryCyan else universeColor,
+                        if (isWatched) AccentPrimary else universeColor,
                         CircleShape
                     )
                     .clickable(onClick = onToggleWatched),
@@ -261,7 +261,7 @@ private fun TimelineNodeRow(
                     .background(
                         Brush.verticalGradient(
                             listOf(
-                                if (isWatched) PrimaryCyan.copy(alpha = 0.8f) else GlassWhite10,
+                                if (isWatched) AccentPrimary.copy(alpha = 0.8f) else GlassWhite10,
                                 GlassWhite5
                             )
                         )
@@ -281,7 +281,7 @@ private fun TimelineNodeRow(
                 .clickable(onClick = onNodeClick)
                 .border(
                     1.dp,
-                    if (isWatched) PrimaryCyan.copy(alpha = 0.4f) else CardStrokeSubtle,
+                    if (isWatched) AccentPrimary.copy(alpha = 0.4f) else CardStrokeSubtle,
                     RoundedCornerShape(18.dp)
                 )
         ) {
@@ -323,7 +323,7 @@ private fun TimelineNodeRow(
                     Text(
                         text = node.storyYearText,
                         style = MaterialTheme.typography.labelSmall,
-                        color = PrimaryCyan,
+                        color = AccentPrimary,
                         fontWeight = FontWeight.Black,
                         fontSize = 11.sp
                     )

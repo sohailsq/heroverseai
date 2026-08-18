@@ -60,7 +60,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.example.data.model.MediaItem
 import com.example.ui.theme.BackgroundDark
 import com.example.ui.theme.CardStroke
-import com.example.ui.theme.PrimaryCyan
+import com.example.ui.theme.AccentPrimary
 import com.example.ui.theme.SurfaceDark
 import com.example.ui.theme.SurfaceElevated
 import com.example.ui.theme.TextPrimary
@@ -115,7 +115,7 @@ fun TrailerModal(
                             Text(
                                 text = "OFFICIAL TRAILER",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = PrimaryCyan,
+                                color = AccentPrimary,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
@@ -170,7 +170,7 @@ fun TrailerModal(
                             modifier = Modifier
                                 .size(64.dp)
                                 .clip(CircleShape)
-                                .background(PrimaryCyan.copy(alpha = 0.9f))
+                                .background(AccentPrimary.copy(alpha = 0.9f))
                                 .clickable { isPlaying = !isPlaying },
                             contentAlignment = Alignment.Center
                         ) {
@@ -217,7 +217,7 @@ fun TrailerModal(
                             Text(
                                 text = "4K HDR • DOLBY CINEMA",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = PrimaryCyan,
+                                color = AccentPrimary,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 8.sp
                             )
@@ -234,8 +234,8 @@ fun TrailerModal(
                             value = playbackProgress,
                             onValueChange = { playbackProgress = it },
                             colors = SliderDefaults.colors(
-                                thumbColor = PrimaryCyan,
-                                activeTrackColor = PrimaryCyan,
+                                thumbColor = AccentPrimary,
+                                activeTrackColor = AccentPrimary,
                                 inactiveTrackColor = SurfaceElevated
                             ),
                             modifier = Modifier.fillMaxWidth()

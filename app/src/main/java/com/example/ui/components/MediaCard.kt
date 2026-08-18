@@ -1,14 +1,18 @@
 package com.example.ui.components
 
-import androidx.compose.foundation.Image
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -23,319 +27,271 @@ import androidx.compose.material.icons.rounded.BookmarkBorder
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Star
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.data.model.MediaItem
-import com.example.data.model.MediaType
-import com.example.data.model.UniverseType
 import com.example.ui.theme.AccentGold
+import com.example.ui.theme.AccentMint
 import com.example.ui.theme.CardStrokeSubtle
-import com.example.ui.theme.DCOrbitBlue
-import com.example.ui.theme.MarvelRed
-import com.example.ui.theme.PrimaryCyan
-import com.example.ui.theme.SecondaryPurple
-import com.example.ui.theme.SpiderVersePink
-import com.example.ui.theme.SurfaceDark
-import com.example.ui.theme.SurfaceElevated
 import com.example.ui.theme.SurfaceVariantDark
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
-import com.example.ui.theme.XMenGold
+import com.example.ui.theme.TextTertiary
+import com.example.ui.theme.accentFor
 
-@Composable
-fun getUniverseColor(universe: UniverseType): Color {
-    return when (universe) {
-        UniverseType.MCU -> MarvelRed
-        UniverseType.DCU -> DCOrbitBlue
-        UniverseType.SPIDER_VERSE -> SpiderVersePink
-        UniverseType.X_MEN -> XMenGold
-        UniverseType.ANIMATED_DC -> DCOrbitBlue
-        UniverseType.ANIMATED_MARVEL -> MarvelRed
-        UniverseType.THE_BOYS -> Color(0xFFFF4500)
-        UniverseType.INVINCIBLE -> Color(0xFFFFD700)
-    }
-}
-
+/**
+ * Standard poster card.
+ *
+ * Redesigned around a true 2:3 poster plate with the metadata set *below* the
+ * artwork rather than floating on top of it — overlaid text was the main reason
+ * the old cards read as cluttered at rail size.
+ */
 @Composable
 fun MediaCard(
     media: MediaItem,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     isInWatchlist: Boolean = false,
     isWatched: Boolean = false,
     onWatchlistToggle: (() -> Unit)? = null,
-    modifier: Modifier = Modifier,
-    cardWidth: Int = 145,
-    cardHeight: Int = 210
+    cardWidth: Int = 150
 ) {
-    Card(
-        shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(containerColor = SurfaceVariantDark),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+    val accent = accentFor(media.universe)
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.96f else 1f,
+        animationSpec = spring(),
+        label = "card_scale"
+    )
+
+    Column(
         modifier = modifier
             .width(cardWidth.dp)
-            .clickable(onClick = onClick)
-            .border(1.dp, CardStrokeSubtle, RoundedCornerShape(14.dp))
+            .scale(scale)
+            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
+            .semantics {
+                contentDescription =
+                    "${media.title}, ${media.releaseYear}, rated ${media.rating} out of 10"
+            }
             .testTag("media_card_${media.id}")
     ) {
-        Column {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(2f / 3f)
+                .clip(RoundedCornerShape(14.dp))
+                .border(1.dp, CardStrokeSubtle, RoundedCornerShape(14.dp))
+        ) {
+            MediaPoster(media = media, modifier = Modifier.fillMaxSize())
+
+            // Just enough scrim at the top for the badges to stay legible.
             Box(
-                modifier = Modifier
+                Modifier
                     .fillMaxWidth()
-                    .height(cardHeight.dp)
+                    .height(64.dp)
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(Color.Black.copy(alpha = 0.55f), Color.Transparent)
+                        )
+                    )
+            )
+
+            Row(
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(7.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                if (media.backdropResId != null) {
-                    Image(
-                        painter = painterResource(id = media.backdropResId),
-                        contentDescription = media.title,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize()
-                    )
-                } else {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .background(
-                                Brush.verticalGradient(
-                                    listOf(
-                                        Color(media.posterColorSeed),
-                                        SurfaceDark
-                                    )
-                                )
-                            ),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = media.title.take(1),
-                            style = MaterialTheme.typography.headlineLarge,
-                            color = Color.White.copy(alpha = 0.3f),
-                            fontWeight = FontWeight.Black
-                        )
-                    }
-                }
-
-                // Gradient scrim at bottom of poster
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(
-                            Brush.verticalGradient(
-                                colors = listOf(Color.Transparent, SurfaceDark.copy(alpha = 0.95f)),
-                                startY = 120f
-                            )
-                        )
+                Icon(
+                    imageVector = Icons.Rounded.Star,
+                    contentDescription = null,
+                    tint = AccentGold,
+                    modifier = Modifier.size(11.dp)
                 )
+                Spacer(Modifier.width(3.dp))
+                Text(
+                    text = "${media.rating}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Color.White
+                )
+            }
 
-                // Top Universe Chip
+            if (isWatched) {
+                Icon(
+                    imageVector = Icons.Rounded.CheckCircle,
+                    contentDescription = "Watched",
+                    tint = AccentMint,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(7.dp)
+                        .size(16.dp)
+                )
+            }
+
+            if (onWatchlistToggle != null && !isWatched) {
                 Box(
                     modifier = Modifier
-                        .padding(8.dp)
-                        .align(Alignment.TopStart)
-                        .clip(RoundedCornerShape(6.dp))
-                        .background(getUniverseColor(media.universe).copy(alpha = 0.85f))
-                        .padding(horizontal = 6.dp, vertical = 2.dp)
-                ) {
-                    Text(
-                        text = media.universe.shortName,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = Color.White,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 9.sp
-                    )
-                }
-
-                // Top Rating Badge
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .padding(8.dp)
-                        .align(Alignment.TopEnd)
-                        .clip(RoundedCornerShape(6.dp))
-                        .background(Color.Black.copy(alpha = 0.75f))
-                        .padding(horizontal = 5.dp, vertical = 2.dp)
+                        .align(Alignment.BottomEnd)
+                        .padding(7.dp)
+                        .size(30.dp)
+                        .clip(CircleShape)
+                        .background(Color.Black.copy(alpha = 0.62f))
+                        .clickable(onClick = onWatchlistToggle),
+                    contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Star,
-                        contentDescription = null,
-                        tint = AccentGold,
-                        modifier = Modifier.size(11.dp)
+                        imageVector = if (isInWatchlist) Icons.Rounded.Bookmark
+                        else Icons.Rounded.BookmarkBorder,
+                        contentDescription = if (isInWatchlist) {
+                            "Remove ${media.title} from watchlist"
+                        } else {
+                            "Add ${media.title} to watchlist"
+                        },
+                        tint = if (isInWatchlist) AccentGold else Color.White,
+                        modifier = Modifier.size(15.dp)
                     )
-                    Spacer(modifier = Modifier.width(3.dp))
-                    Text(
-                        text = "${media.rating}",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = Color.White,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 10.sp
-                    )
-                }
-
-                // Quick watchlist button
-                if (onWatchlistToggle != null) {
-                    IconButton(
-                        onClick = onWatchlistToggle,
-                        modifier = Modifier
-                            .align(Alignment.BottomEnd)
-                            .padding(4.dp)
-                            .size(32.dp)
-                            .clip(CircleShape)
-                            .background(SurfaceDark.copy(alpha = 0.8f))
-                    ) {
-                        Icon(
-                            imageVector = if (isWatched) Icons.Rounded.CheckCircle
-                            else if (isInWatchlist) Icons.Rounded.Bookmark
-                            else Icons.Rounded.BookmarkBorder,
-                            contentDescription = "Watchlist toggle",
-                            tint = if (isWatched) PrimaryCyan else if (isInWatchlist) AccentGold else Color.White,
-                            modifier = Modifier.size(16.dp)
-                        )
-                    }
                 }
             }
 
-            // Info Section
-            Column(
-                modifier = Modifier
+            // Universe identity as a bottom rule rather than another chip.
+            Box(
+                Modifier
+                    .align(Alignment.BottomStart)
                     .fillMaxWidth()
-                    .padding(horizontal = 10.dp, vertical = 8.dp)
-            ) {
-                Text(
-                    text = media.title,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = TextPrimary,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Spacer(modifier = Modifier.height(2.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "${media.releaseYear}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextSecondary
-                    )
-                    Text(
-                        text = media.type.displayName,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = PrimaryCyan,
-                        fontSize = 10.sp,
-                        maxLines = 1
-                    )
-                }
-            }
+                    .height(3.dp)
+                    .background(accent)
+            )
         }
+
+        Spacer(Modifier.height(9.dp))
+
+        Text(
+            text = media.title,
+            style = MaterialTheme.typography.titleMedium,
+            color = TextPrimary,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(Modifier.height(3.dp))
+        Text(
+            text = "${media.releaseYear} · ${media.universe.shortName}",
+            style = MaterialTheme.typography.bodySmall,
+            color = TextTertiary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }
 
+/**
+ * Horizontal card for lists where scanning titles matters more than artwork —
+ * the watchlist, continue-watching, and search results.
+ */
 @Composable
 fun WideMediaCard(
     media: MediaItem,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     progressPercent: Int = 0,
-    modifier: Modifier = Modifier
+    trailing: @Composable (() -> Unit)? = null
 ) {
-    Card(
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = SurfaceVariantDark),
+    val accent = accentFor(media.universe)
+
+    Row(
         modifier = modifier
             .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(SurfaceVariantDark)
+            .border(1.dp, CardStrokeSubtle, RoundedCornerShape(18.dp))
             .clickable(onClick = onClick)
-            .border(1.dp, CardStrokeSubtle, RoundedCornerShape(16.dp))
-            .testTag("wide_media_card_${media.id}")
+            .padding(10.dp)
+            .testTag("wide_media_card_${media.id}"),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(
+        Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(10.dp),
-            verticalAlignment = Alignment.CenterVertically
+                .width(64.dp)
+                .aspectRatio(2f / 3f)
+                .clip(RoundedCornerShape(11.dp))
         ) {
-            Box(
-                modifier = Modifier
-                    .size(width = 100.dp, height = 70.dp)
-                    .clip(RoundedCornerShape(10.dp))
-            ) {
-                if (media.backdropResId != null) {
-                    Image(
-                        painter = painterResource(id = media.backdropResId),
-                        contentDescription = media.title,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize()
-                    )
-                } else {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .background(Color(media.posterColorSeed))
-                    )
-                }
+            MediaPoster(media = media, modifier = Modifier.fillMaxSize())
+            if (progressPercent > 0) {
                 Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(Color.Black.copy(alpha = 0.3f)),
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .height(30.dp)
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(Color.Transparent, Color.Black.copy(alpha = 0.7f))
+                            )
+                        ),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.PlayArrow,
                         contentDescription = null,
                         tint = Color.White,
-                        modifier = Modifier.size(24.dp)
+                        modifier = Modifier.size(18.dp)
                     )
                 }
             }
+        }
 
-            Spacer(modifier = Modifier.width(12.dp))
+        Spacer(Modifier.width(14.dp))
 
-            Column(modifier = Modifier.weight(1f)) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = media.title,
+                style = MaterialTheme.typography.titleLarge,
+                color = TextPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(Modifier.height(4.dp))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                MetaChip(text = media.universe.shortName, color = accent)
                 Text(
-                    text = media.title,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = TextPrimary,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Spacer(modifier = Modifier.height(2.dp))
-                Text(
-                    text = "${media.type.displayName} • ${media.genres.take(2).joinToString(", ")}",
+                    text = "${media.releaseYear} · ${media.type.displayName}",
                     style = MaterialTheme.typography.bodySmall,
                     color = TextSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-                if (progressPercent > 0) {
-                    Spacer(modifier = Modifier.height(6.dp))
-                    LinearProgressIndicator(
-                        progress = { progressPercent / 100f },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(4.dp)
-                            .clip(RoundedCornerShape(2.dp)),
-                        color = PrimaryCyan,
-                        trackColor = SurfaceElevated
-                    )
-                }
             }
+            if (progressPercent > 0) {
+                Spacer(Modifier.height(9.dp))
+                AccentMeter(
+                    progress = progressPercent / 100f,
+                    accent = accent,
+                    height = 4
+                )
+            }
+        }
+
+        if (trailing != null) {
+            Spacer(Modifier.width(8.dp))
+            trailing()
         }
     }
 }

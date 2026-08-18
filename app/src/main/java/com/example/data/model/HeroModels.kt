@@ -83,7 +83,12 @@ data class MediaItem(
     val director: String = "Marvel Studios / DC Studios",
     val studio: String = "Marvel Studios",
     val boxOffice: String = "$1.2B Worldwide",
-    val ageRating: String = "PG-13"
+    val ageRating: String = "PG-13",
+    /** Remote key art. Empty for bundled titles, which fall back to [backdropResId]. */
+    val posterUrl: String = "",
+    val backdropUrl: String = "",
+    /** Portrait key art for featured placements; falls back to [backdropUrl]. */
+    val heroUrl: String = ""
 )
 
 data class HeroCharacter(
@@ -107,7 +112,9 @@ data class HeroCharacter(
     val quote: String = "",
     val accentColor: Long = 0xFF00E5FF,
     val creators: String = "Comic Creators",
-    val equipment: List<String> = emptyList()
+    val equipment: List<String> = emptyList(),
+    /** Remote portrait. Empty for bundled characters, which fall back to [accentColor]. */
+    val portraitUrl: String = ""
 )
 
 data class SuperTeam(

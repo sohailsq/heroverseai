@@ -48,7 +48,7 @@ import com.example.data.model.MediaItem
 import com.example.ui.theme.AccentGold
 import com.example.ui.theme.BackgroundDark
 import com.example.ui.theme.CardStroke
-import com.example.ui.theme.PrimaryCyan
+import com.example.ui.theme.AccentPrimary
 import com.example.ui.theme.SurfaceDark
 import com.example.ui.theme.SurfaceElevated
 import com.example.ui.theme.SurfaceVariantDark
@@ -97,7 +97,7 @@ fun RatingModal(
                     Text(
                         text = "RATE & REVIEW",
                         style = MaterialTheme.typography.labelSmall,
-                        color = PrimaryCyan,
+                        color = AccentPrimary,
                         fontWeight = FontWeight.Black
                     )
                     IconButton(
@@ -140,7 +140,7 @@ fun RatingModal(
                 Text(
                     text = verdict,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = PrimaryCyan,
+                    color = AccentPrimary,
                     fontWeight = FontWeight.Bold
                 )
 
@@ -175,7 +175,7 @@ fun RatingModal(
                     placeholder = { Text("What made this iconic?") },
                     maxLines = 3,
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = PrimaryCyan,
+                        focusedBorderColor = AccentPrimary,
                         unfocusedBorderColor = SurfaceElevated,
                         focusedTextColor = TextPrimary,
                         unfocusedTextColor = TextPrimary,
@@ -194,7 +194,7 @@ fun RatingModal(
                         onDismiss()
                     },
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = PrimaryCyan,
+                        containerColor = AccentPrimary,
                         contentColor = BackgroundDark
                     ),
                     shape = RoundedCornerShape(14.dp),

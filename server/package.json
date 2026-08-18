@@ -1,0 +1,24 @@
+{
+  "name": "heroverse-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "REST backend for the HeroVerse Android app: content catalog, accounts, and watchlist sync.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node --no-warnings=ExperimentalWarning src/index.js",
+    "dev": "node --watch --no-warnings=ExperimentalWarning src/index.js",
+    "seed": "node --no-warnings=ExperimentalWarning src/seed.js",
+    "extract": "node scripts/extract-kotlin-dataset.js",
+    "reset": "node --no-warnings=ExperimentalWarning src/seed.js --force"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0"
+  }
+}

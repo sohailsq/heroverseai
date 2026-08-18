@@ -1,4 +1,5 @@
 import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
+import java.util.Properties
 
 plugins {
   alias(libs.plugins.android.application)
@@ -21,6 +22,26 @@ android {
     versionName = "1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+    // Where the app looks for the HeroVerse API.
+    //
+    // Override without editing this file by adding a line to local.properties:
+    //   heroverse.apiBaseUrl=http://192.168.1.20:4000/
+    // Use your PC's LAN IP for a physical phone, or http://10.0.2.2:4000/ for the
+    // Android emulator. The app falls back to its bundled catalog if unreachable.
+    val apiBaseUrl = providers.gradleProperty("heroverse.apiBaseUrl")
+      .orElse(
+        providers.provider {
+          val props = Properties()
+          val file = rootProject.file("local.properties")
+          if (file.exists()) file.inputStream().use { stream -> props.load(stream) }
+          props.getProperty("heroverse.apiBaseUrl")
+        }
+      )
+      .orElse("http://10.0.2.2:4000/")
+      .get()
+
+    buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
   }
 
   signingConfigs {
@@ -32,7 +53,12 @@ android {
       keyPassword = System.getenv("KEY_PASSWORD")
     }
     create("debugConfig") {
-      storeFile = file("${rootDir}/debug.keystore")
+      // debug.keystore is gitignored, so a fresh clone may not have it. Fall back to
+      // the standard ~/.android/debug.keystore that the SDK tools generate, and only
+      // then to the project-local file. See server/README.md for regenerating it.
+      val projectKeystore = file("${rootDir}/debug.keystore")
+      val userKeystore = File(System.getProperty("user.home"), ".android/debug.keystore")
+      storeFile = if (projectKeystore.exists()) projectKeystore else userKeystore
       storePassword = "android"
       keyAlias = "androiddebugkey"
       keyPassword = "android"
@@ -91,7 +117,7 @@ dependencies {
   implementation(libs.androidx.compose.ui.graphics)
   implementation(libs.androidx.compose.ui.tooling.preview)
   implementation(libs.androidx.core.ktx)
-  // implementation(libs.androidx.datastore.preferences)
+  implementation(libs.androidx.datastore.preferences)
   implementation(libs.androidx.lifecycle.runtime.compose)
   implementation(libs.androidx.lifecycle.runtime.ktx)
   implementation(libs.androidx.lifecycle.viewmodel.compose)
@@ -99,6 +125,7 @@ dependencies {
   implementation(libs.androidx.room.ktx)
   implementation(libs.androidx.room.runtime)
   implementation(libs.coil.compose)
+  implementation(libs.coil.svg)
   implementation(libs.converter.moshi)
   implementation(libs.firebase.ai)
   // Uncomment to use Firestore:

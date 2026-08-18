@@ -51,7 +51,7 @@ import com.example.ui.theme.BackgroundDark
 import com.example.ui.theme.CardStrokeSubtle
 import com.example.ui.theme.GlassWhite10
 import com.example.ui.theme.GlassWhite5
-import com.example.ui.theme.PrimaryCyan
+import com.example.ui.theme.AccentPrimary
 import com.example.ui.theme.SurfaceDark
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
@@ -65,12 +65,13 @@ fun CharactersScreen(
     onNavigateToTeam: (String) -> Unit,
     onNavigateToUniverse: (String) -> Unit
 ) {
+    val catalog by viewModel.catalog.collectAsState()
     var selectedTab by remember { mutableIntStateOf(0) }
     val tabTitles = listOf("CHARACTERS", "TEAMS", "UNIVERSES")
 
     val filteredCharacters by viewModel.filteredCharacters.collectAsState()
-    val allTeams = viewModel.allTeams
-    val allUniverses = viewModel.allUniverses
+    val allTeams = catalog.teams
+    val allUniverses = catalog.universes
 
     val selectedAlignment by viewModel.characterAlignmentFilter.collectAsState()
     val selectedUniverse by viewModel.selectedUniverseFilter.collectAsState()
@@ -91,7 +92,7 @@ fun CharactersScreen(
             Text(
                 text = "ENCYCLOPEDIA",
                 style = MaterialTheme.typography.labelSmall,
-                color = PrimaryCyan,
+                color = AccentPrimary,
                 fontWeight = FontWeight.Black,
                 letterSpacing = 2.sp
             )
@@ -107,11 +108,11 @@ fun CharactersScreen(
         TabRow(
             selectedTabIndex = selectedTab,
             containerColor = BackgroundDark,
-            contentColor = PrimaryCyan,
+            contentColor = AccentPrimary,
             indicator = { tabPositions ->
                 TabRowDefaults.SecondaryIndicator(
                     modifier = Modifier.tabIndicatorOffset(tabPositions[selectedTab]),
-                    color = PrimaryCyan,
+                    color = AccentPrimary,
                     height = 3.dp
                 )
             },
@@ -134,7 +135,7 @@ fun CharactersScreen(
                             text = title,
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = if (selectedTab == index) FontWeight.Black else FontWeight.Bold,
-                            color = if (selectedTab == index) PrimaryCyan else TextSecondary,
+                            color = if (selectedTab == index) AccentPrimary else TextSecondary,
                             letterSpacing = 1.sp
                         )
                     }

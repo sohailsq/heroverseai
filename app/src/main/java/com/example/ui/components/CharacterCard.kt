@@ -45,7 +45,7 @@ import com.example.data.model.HeroCharacter
 import com.example.ui.theme.AntiHeroOrange
 import com.example.ui.theme.CardStrokeSubtle
 import com.example.ui.theme.HeroBlue
-import com.example.ui.theme.PrimaryCyan
+import com.example.ui.theme.AccentPrimary
 import com.example.ui.theme.SurfaceDark
 import com.example.ui.theme.SurfaceElevated
 import com.example.ui.theme.SurfaceVariantDark
@@ -114,13 +114,13 @@ fun CharacterCard(
                         Icon(
                             imageVector = Icons.Rounded.Bolt,
                             contentDescription = null,
-                            tint = PrimaryCyan,
+                            tint = AccentPrimary,
                             modifier = Modifier.size(10.dp)
                         )
                         Text(
                             text = "${character.powerLevel}",
                             style = MaterialTheme.typography.labelSmall,
-                            color = PrimaryCyan,
+                            color = AccentPrimary,
                             fontSize = 8.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -247,7 +247,7 @@ fun LargeCharacterCard(
                 Text(
                     text = character.powers.take(3).joinToString(" • "),
                     style = MaterialTheme.typography.bodySmall,
-                    color = PrimaryCyan,
+                    color = AccentPrimary,
                     fontSize = 11.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis

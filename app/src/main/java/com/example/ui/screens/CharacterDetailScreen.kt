@@ -36,6 +36,8 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -55,8 +57,8 @@ import com.example.ui.theme.BackgroundDark
 import com.example.ui.theme.CardStrokeSubtle
 import com.example.ui.theme.GlassWhite10
 import com.example.ui.theme.GlassWhite5
-import com.example.ui.theme.PrimaryCyan
-import com.example.ui.theme.SecondaryPurple
+import com.example.ui.theme.AccentPrimary
+import com.example.ui.theme.AccentViolet
 import com.example.ui.theme.SurfaceDark
 import com.example.ui.theme.SurfaceElevated
 import com.example.ui.theme.SurfaceVariantDark
@@ -72,7 +74,8 @@ fun CharacterDetailScreen(
     onNavigateBack: () -> Unit,
     onNavigateToMedia: (String) -> Unit
 ) {
-    val character = viewModel.allCharacters.find { it.id == characterId }
+    val catalog by viewModel.catalog.collectAsState()
+    val character = catalog.characters.find { it.id == characterId }
 
     if (character == null) {
         Box(
@@ -88,7 +91,7 @@ fun CharacterDetailScreen(
 
     val alignmentColor = getAlignmentColor(character.alignment)
     val universeColor = getUniverseColor(character.universe)
-    val featuredMedia = viewModel.allMedia.filter { it.id in character.featuredMediaIds }
+    val featuredMedia = catalog.media.filter { it.id in character.featuredMediaIds }
 
     LazyColumn(
         modifier = Modifier
@@ -168,7 +171,7 @@ fun CharacterDetailScreen(
                     Text(
                         text = "REAL NAME: ${character.realName.uppercase()}",
                         style = MaterialTheme.typography.labelSmall,
-                        color = PrimaryCyan,
+                        color = AccentPrimary,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 1.sp
                     )
@@ -241,7 +244,7 @@ fun CharacterDetailScreen(
                             Icon(
                                 imageVector = Icons.Rounded.Bolt,
                                 contentDescription = null,
-                                tint = PrimaryCyan,
+                                tint = AccentPrimary,
                                 modifier = Modifier.size(20.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
@@ -256,7 +259,7 @@ fun CharacterDetailScreen(
                         Text(
                             text = "${character.powerLevel} / 100",
                             style = MaterialTheme.typography.titleMedium,
-                            color = PrimaryCyan,
+                            color = AccentPrimary,
                             fontWeight = FontWeight.Black
                         )
                     }
@@ -269,7 +272,7 @@ fun CharacterDetailScreen(
                             .fillMaxWidth()
                             .height(6.dp)
                             .clip(RoundedCornerShape(3.dp)),
-                        color = PrimaryCyan,
+                        color = AccentPrimary,
                         trackColor = SurfaceElevated
                     )
                 }
@@ -296,8 +299,8 @@ fun CharacterDetailScreen(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(PrimaryCyan.copy(alpha = 0.15f))
-                                .border(1.dp, PrimaryCyan.copy(alpha = 0.4f), RoundedCornerShape(10.dp))
+                                .background(AccentPrimary.copy(alpha = 0.15f))
+                                .border(1.dp, AccentPrimary.copy(alpha = 0.4f), RoundedCornerShape(10.dp))
                                 .padding(horizontal = 12.dp, vertical = 6.dp)
                         ) {
                             Text(
@@ -366,7 +369,7 @@ fun CharacterDetailScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text("SIGNATURE ARSENAL", color = TextTertiary, style = MaterialTheme.typography.labelSmall)
-                                Text(character.equipment.joinToString(", "), color = PrimaryCyan, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                                Text(character.equipment.joinToString(", "), color = AccentPrimary, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
                             }
                         }
                     }
@@ -398,9 +401,7 @@ fun CharacterDetailScreen(
                         MediaCard(
                             media = item,
                             onClick = { onNavigateToMedia(item.id) },
-                            cardWidth = 140,
-                            cardHeight = 190
-                        )
+                            cardWidth = 140)
                     }
                 }
             }

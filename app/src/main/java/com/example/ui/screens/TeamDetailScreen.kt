@@ -32,6 +32,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -48,8 +50,8 @@ import com.example.ui.components.MediaCard
 import com.example.ui.theme.BackgroundDark
 import com.example.ui.theme.CardStrokeSubtle
 import com.example.ui.theme.GlassWhite10
-import com.example.ui.theme.PrimaryCyan
-import com.example.ui.theme.SecondaryPurple
+import com.example.ui.theme.AccentPrimary
+import com.example.ui.theme.AccentViolet
 import com.example.ui.theme.SurfaceDark
 import com.example.ui.theme.SurfaceVariantDark
 import com.example.ui.theme.TextPrimary
@@ -65,7 +67,8 @@ fun TeamDetailScreen(
     onNavigateToCharacter: (String) -> Unit,
     onNavigateToMedia: (String) -> Unit
 ) {
-    val team = viewModel.allTeams.find { it.id == teamId }
+    val catalog by viewModel.catalog.collectAsState()
+    val team = catalog.teams.find { it.id == teamId }
 
     if (team == null) {
         Box(
@@ -79,7 +82,7 @@ fun TeamDetailScreen(
         return
     }
 
-    val featuredMedia = viewModel.allMedia.filter { it.id in team.featuredMediaIds }
+    val featuredMedia = catalog.media.filter { it.id in team.featuredMediaIds }
 
     LazyColumn(
         modifier = Modifier
@@ -96,7 +99,7 @@ fun TeamDetailScreen(
                     .background(
                         Brush.verticalGradient(
                             listOf(
-                                SecondaryPurple.copy(alpha = 0.35f),
+                                AccentViolet.copy(alpha = 0.35f),
                                 BackgroundDark
                             )
                         )
@@ -130,14 +133,14 @@ fun TeamDetailScreen(
                         modifier = Modifier
                             .size(80.dp)
                             .clip(RoundedCornerShape(20.dp))
-                            .background(SecondaryPurple.copy(alpha = 0.25f))
-                            .border(2.dp, SecondaryPurple, RoundedCornerShape(20.dp)),
+                            .background(AccentViolet.copy(alpha = 0.25f))
+                            .border(2.dp, AccentViolet, RoundedCornerShape(20.dp)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Groups,
                             contentDescription = null,
-                            tint = SecondaryPurple,
+                            tint = AccentViolet,
                             modifier = Modifier.size(44.dp)
                         )
                     }
@@ -154,7 +157,7 @@ fun TeamDetailScreen(
                     Text(
                         text = team.universe.displayName.uppercase(),
                         style = MaterialTheme.typography.labelSmall,
-                        color = PrimaryCyan,
+                        color = AccentPrimary,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 1.5.sp
                     )
@@ -172,7 +175,7 @@ fun TeamDetailScreen(
                     Text(
                         text = "\"${team.motto}\"",
                         style = MaterialTheme.typography.titleMedium,
-                        color = PrimaryCyan,
+                        color = AccentPrimary,
                         fontWeight = FontWeight.Bold,
                         fontStyle = androidx.compose.ui.text.font.FontStyle.Italic
                     )
@@ -235,7 +238,7 @@ fun TeamDetailScreen(
                 horizontalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 items(team.memberCharacterIds) { charId ->
-                    val linked = viewModel.allCharacters.find { it.id == charId }
+                    val linked = catalog.characters.find { it.id == charId }
                     val displayName = linked?.name ?: charId.replace("_", " ").capitalize()
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -250,7 +253,7 @@ fun TeamDetailScreen(
                                 .size(64.dp)
                                 .clip(CircleShape)
                                 .background(SurfaceVariantDark)
-                                .border(1.5.dp, PrimaryCyan, CircleShape),
+                                .border(1.5.dp, AccentPrimary, CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
                             Image(
@@ -293,9 +296,7 @@ fun TeamDetailScreen(
                         MediaCard(
                             media = item,
                             onClick = { onNavigateToMedia(item.id) },
-                            cardWidth = 140,
-                            cardHeight = 190
-                        )
+                            cardWidth = 140)
                     }
                 }
             }

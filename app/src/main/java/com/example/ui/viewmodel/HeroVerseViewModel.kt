@@ -2,7 +2,6 @@ package com.example.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.data.dataset.HeroUniverseData
 import com.example.data.local.WatchItemEntity
 import com.example.data.model.AchievementBadge
 import com.example.data.model.Alignment
@@ -14,7 +13,10 @@ import com.example.data.model.SuperUniverse
 import com.example.data.model.TimelineNode
 import com.example.data.model.UniverseType
 import com.example.data.model.WatchStatus
+import com.example.data.prefs.Session
+import com.example.data.repository.Catalog
 import com.example.data.repository.HeroVerseRepository
+import com.example.data.repository.SyncState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -32,27 +34,47 @@ data class UserStats(
     val totalTrackedCount: Int = 0
 )
 
+/** Transient result of a sign-in or sign-up attempt, consumed by the auth sheet. */
+sealed interface AuthUiState {
+    data object Idle : AuthUiState
+    data object Submitting : AuthUiState
+    data class Error(val message: String) : AuthUiState
+    data class Success(val displayName: String) : AuthUiState
+}
+
 class HeroVerseViewModel(
     private val repository: HeroVerseRepository
 ) : ViewModel() {
 
-    val allMedia: List<MediaItem> = repository.getAllMedia()
-    val allCharacters: List<HeroCharacter> = repository.getAllCharacters()
-    val allTeams: List<SuperTeam> = repository.getAllTeams()
-    val allUniverses: List<SuperUniverse> = repository.getAllUniverses()
+    /**
+     * The catalog is a flow now, not a snapshot: it starts on the bundled dataset
+     * and swaps to cached, then server data as those arrive. Screens collect it so
+     * they re-render when the real catalog lands.
+     */
+    val catalog: StateFlow<Catalog> = repository.catalog
 
-    // Watch items flow from Room DB
+    val syncState: StateFlow<SyncState> = repository.syncState
+
+    val session: StateFlow<Session?> = repository.sessionFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    private val _authUiState = MutableStateFlow<AuthUiState>(AuthUiState.Idle)
+    val authUiState = _authUiState.asStateFlow()
+
+    val allMedia: List<MediaItem> get() = catalog.value.media
+    val allCharacters: List<HeroCharacter> get() = catalog.value.characters
+    val allTeams: List<SuperTeam> get() = catalog.value.teams
+    val allUniverses: List<SuperUniverse> get() = catalog.value.universes
+
     val watchItems: StateFlow<List<WatchItemEntity>> = repository.allWatchItemsFlow
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    // Active modaled media
     private val _activeTrailerMedia = MutableStateFlow<MediaItem?>(null)
     val activeTrailerMedia = _activeTrailerMedia.asStateFlow()
 
     private val _activeRatingMedia = MutableStateFlow<MediaItem?>(null)
     val activeRatingMedia = _activeRatingMedia.asStateFlow()
 
-    // Search and filters
     private val _searchQuery = MutableStateFlow("")
     val searchQuery = _searchQuery.asStateFlow()
 
@@ -68,165 +90,197 @@ class HeroVerseViewModel(
     private val _characterAlignmentFilter = MutableStateFlow<Alignment?>(null)
     val characterAlignmentFilter = _characterAlignmentFilter.asStateFlow()
 
-    // Timeline state
     private val _timelineChronological = MutableStateFlow(true)
     val timelineChronological = _timelineChronological.asStateFlow()
 
     private val _timelineUniverseFilter = MutableStateFlow<UniverseType?>(null)
     val timelineUniverseFilter = _timelineUniverseFilter.asStateFlow()
 
-    // Saved/Watchlist tab filter
     private val _watchlistFilter = MutableStateFlow<WatchStatus?>(null)
     val watchlistFilter = _watchlistFilter.asStateFlow()
 
     private val _onlyFavorites = MutableStateFlow(false)
     val onlyFavorites = _onlyFavorites.asStateFlow()
 
-    // Tracking history exploration
-    private val _exploredCharactersCount = MutableStateFlow(3)
+    private val _exploredCharactersCount = MutableStateFlow(0)
     private val _exploredTimeline = MutableStateFlow(false)
 
-    // Dynamic Filtered Media Stream
+    init {
+        viewModelScope.launch {
+            repository.loadCachedCatalog()
+            repository.refreshCatalog()
+            // A signed-in user returning to the app gets their cloud state merged in.
+            if (session.value != null) repository.pushLocalWatchlist()
+        }
+    }
+
+    // ------------------------------------------------------------- filtering
+
     val filteredMedia: StateFlow<List<MediaItem>> = combine(
+        catalog,
         _searchQuery,
         _selectedUniverseFilter,
         _selectedMediaTypeFilter,
         _selectedGenreFilter
-    ) { query, universe, mediaType, genre ->
-        allMedia.filter { item ->
+    ) { catalog, query, universe, mediaType, genre ->
+        catalog.media.filter { item ->
             val matchesQuery = query.isEmpty() ||
-                    item.title.contains(query, ignoreCase = true) ||
-                    item.overview.contains(query, ignoreCase = true) ||
-                    item.cast.any { it.characterName.contains(query, ignoreCase = true) || it.actorName.contains(query, ignoreCase = true) }
+                item.title.contains(query, ignoreCase = true) ||
+                item.overview.contains(query, ignoreCase = true) ||
+                item.cast.any {
+                    it.characterName.contains(query, ignoreCase = true) ||
+                        it.actorName.contains(query, ignoreCase = true)
+                }
 
-            val matchesUniverse = universe == null || item.universe == universe
-            val matchesType = mediaType == null || item.type == mediaType
-            val matchesGenre = genre == null || item.genres.contains(genre)
-
-            matchesQuery && matchesUniverse && matchesType && matchesGenre
+            matchesQuery &&
+                (universe == null || item.universe == universe) &&
+                (mediaType == null || item.type == mediaType) &&
+                (genre == null || item.genres.contains(genre))
         }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), allMedia)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    // Dynamic Filtered Characters
     val filteredCharacters: StateFlow<List<HeroCharacter>> = combine(
+        catalog,
         _searchQuery,
         _characterAlignmentFilter,
         _selectedUniverseFilter
-    ) { query, alignment, universe ->
-        allCharacters.filter { char ->
+    ) { catalog, query, alignment, universe ->
+        catalog.characters.filter { char ->
             val matchesQuery = query.isEmpty() ||
-                    char.name.contains(query, ignoreCase = true) ||
-                    char.realName.contains(query, ignoreCase = true) ||
-                    char.powers.any { it.contains(query, ignoreCase = true) }
+                char.name.contains(query, ignoreCase = true) ||
+                char.realName.contains(query, ignoreCase = true) ||
+                char.powers.any { it.contains(query, ignoreCase = true) }
 
-            val matchesAlignment = alignment == null || char.alignment == alignment
-            val matchesUniverse = universe == null || char.universe == universe
-
-            matchesQuery && matchesAlignment && matchesUniverse
+            matchesQuery &&
+                (alignment == null || char.alignment == alignment) &&
+                (universe == null || char.universe == universe)
         }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), allCharacters)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    // User Stats Derived Flow
-    val userStats: StateFlow<UserStats> = watchItems.combine(_exploredCharactersCount) { items, _ ->
+    // --------------------------------------------------------------- derived
+
+    val userStats: StateFlow<UserStats> = combine(watchItems, catalog) { items, catalog ->
         var movieCount = 0
         var showCount = 0
         var minutes = 0
         val universeCounts = mutableMapOf<String, Int>()
 
         items.forEach { entity ->
-            val media = allMedia.find { it.id == entity.mediaId }
-            if (media != null) {
-                if (entity.watchStatus == WatchStatus.WATCHED.name) {
-                    if (media.type == MediaType.MOVIE || media.type == MediaType.ANIMATED_MOVIE) {
-                        movieCount++
-                        minutes += media.durationMinutes
-                    } else {
-                        showCount++
-                        minutes += (media.episodesCount * 45)
-                    }
-                    val uName = media.universe.displayName
-                    universeCounts[uName] = (universeCounts[uName] ?: 0) + 1
-                }
-            }
-        }
+            val media = catalog.media.find { it.id == entity.mediaId } ?: return@forEach
+            if (entity.watchStatus != WatchStatus.WATCHED.name) return@forEach
 
-        val topUniverse = universeCounts.maxByOrNull { it.value }?.key ?: "Marvel Cinematic Universe"
+            if (media.type == MediaType.MOVIE || media.type == MediaType.ANIMATED_MOVIE) {
+                movieCount++
+                minutes += media.durationMinutes
+            } else {
+                showCount++
+                minutes += media.episodesCount * 45
+            }
+            val name = media.universe.displayName
+            universeCounts[name] = (universeCounts[name] ?: 0) + 1
+        }
 
         UserStats(
             moviesWatched = movieCount,
             showsWatched = showCount,
             totalHoursWatched = (minutes / 60).coerceAtLeast(0),
-            favoriteUniverse = topUniverse,
+            favoriteUniverse = universeCounts.maxByOrNull { it.value }?.key
+                ?: "Marvel Cinematic Universe",
             completedWatchlistCount = movieCount + showCount,
-            totalTrackedCount = items.count { it.watchStatus != WatchStatus.NONE.name || it.isFavorite }
+            totalTrackedCount = items.count {
+                it.watchStatus != WatchStatus.NONE.name || it.isFavorite
+            }
         )
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), UserStats())
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UserStats())
 
-    // Dynamic Achievements
     val achievements: StateFlow<List<AchievementBadge>> = combine(
         watchItems,
         _exploredCharactersCount,
-        _exploredTimeline
-    ) { items, exploredCount, timelineExp ->
-        repository.calculateAchievements(items, exploredCount, timelineExp)
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+        _exploredTimeline,
+        catalog
+    ) { items, exploredCount, timelineExplored, _ ->
+        repository.calculateAchievements(items, exploredCount, timelineExplored)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    // Recommendations Derived Flow
-    val recommendations: StateFlow<List<MediaItem>> = watchItems.combine(_searchQuery) { items, _ ->
+    val recommendations: StateFlow<List<MediaItem>> = combine(watchItems, catalog) { items, _ ->
         repository.getRecommendations(items)
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), allMedia.take(6))
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    // Actions
-    fun setWatchStatus(mediaId: String, status: WatchStatus) {
-        viewModelScope.launch {
-            repository.setWatchStatus(mediaId, status)
-        }
+    // --------------------------------------------------------------- actions
+
+    fun setWatchStatus(mediaId: String, status: WatchStatus) = viewModelScope.launch {
+        repository.setWatchStatus(mediaId, status)
+        syncIfSignedIn()
     }
 
-    fun toggleFavorite(mediaId: String) {
-        viewModelScope.launch {
-            repository.toggleFavorite(mediaId)
-        }
+    fun toggleFavorite(mediaId: String) = viewModelScope.launch {
+        repository.toggleFavorite(mediaId)
+        syncIfSignedIn()
     }
 
-    fun saveRating(mediaId: String, rating: Float, notes: String = "") {
-        viewModelScope.launch {
-            repository.saveRating(mediaId, rating, notes)
-        }
+    fun saveRating(mediaId: String, rating: Float, notes: String = "") = viewModelScope.launch {
+        repository.saveRating(mediaId, rating, notes)
+        syncIfSignedIn()
     }
 
-    fun removeWatchItem(mediaId: String) {
-        viewModelScope.launch {
-            repository.removeWatchItem(mediaId)
-        }
+    fun removeWatchItem(mediaId: String) = viewModelScope.launch {
+        repository.removeWatchItem(mediaId)
     }
 
-    fun showTrailer(media: MediaItem) {
-        _activeTrailerMedia.value = media
+    /** Best-effort push. Failure is fine: the next successful sync will carry it. */
+    private suspend fun syncIfSignedIn() {
+        if (session.value != null) repository.pushLocalWatchlist()
     }
 
-    fun hideTrailer() {
-        _activeTrailerMedia.value = null
+    fun refresh() = viewModelScope.launch {
+        repository.refreshCatalog(force = true)
+        syncIfSignedIn()
     }
 
-    fun showRating(media: MediaItem) {
-        _activeRatingMedia.value = media
+    // ------------------------------------------------------------------ auth
+
+    fun register(email: String, password: String, displayName: String) = viewModelScope.launch {
+        _authUiState.value = AuthUiState.Submitting
+        _authUiState.value = repository.register(email, password, displayName).fold(
+            onSuccess = { AuthUiState.Success(it.displayName) },
+            onFailure = { AuthUiState.Error(it.message ?: "Sign up failed.") }
+        )
     }
 
-    fun hideRating() {
-        _activeRatingMedia.value = null
+    fun login(email: String, password: String) = viewModelScope.launch {
+        _authUiState.value = AuthUiState.Submitting
+        _authUiState.value = repository.login(email, password).fold(
+            onSuccess = { AuthUiState.Success(it.displayName) },
+            onFailure = { AuthUiState.Error(it.message ?: "Sign in failed.") }
+        )
     }
 
-    fun onSearchQueryChange(query: String) {
-        _searchQuery.value = query
+    fun logout() = viewModelScope.launch {
+        repository.logout()
+        _authUiState.value = AuthUiState.Idle
     }
+
+    fun dismissAuthState() {
+        _authUiState.value = AuthUiState.Idle
+    }
+
+    // ----------------------------------------------------------- ui plumbing
+
+    fun showTrailer(media: MediaItem) { _activeTrailerMedia.value = media }
+    fun hideTrailer() { _activeTrailerMedia.value = null }
+    fun showRating(media: MediaItem) { _activeRatingMedia.value = media }
+    fun hideRating() { _activeRatingMedia.value = null }
+
+    fun onSearchQueryChange(query: String) { _searchQuery.value = query }
 
     fun setUniverseFilter(universe: UniverseType?) {
-        _selectedUniverseFilter.value = if (_selectedUniverseFilter.value == universe) null else universe
+        _selectedUniverseFilter.value =
+            if (_selectedUniverseFilter.value == universe) null else universe
     }
 
     fun setMediaTypeFilter(type: MediaType?) {
-        _selectedMediaTypeFilter.value = if (_selectedMediaTypeFilter.value == type) null else type
+        _selectedMediaTypeFilter.value =
+            if (_selectedMediaTypeFilter.value == type) null else type
     }
 
     fun setGenreFilter(genre: String?) {
@@ -234,7 +288,8 @@ class HeroVerseViewModel(
     }
 
     fun setCharacterAlignmentFilter(alignment: Alignment?) {
-        _characterAlignmentFilter.value = if (_characterAlignmentFilter.value == alignment) null else alignment
+        _characterAlignmentFilter.value =
+            if (_characterAlignmentFilter.value == alignment) null else alignment
     }
 
     fun toggleTimelineOrder() {
@@ -243,26 +298,26 @@ class HeroVerseViewModel(
     }
 
     fun setTimelineUniverseFilter(universe: UniverseType?) {
-        _timelineUniverseFilter.value = if (_timelineUniverseFilter.value == universe) null else universe
+        _timelineUniverseFilter.value =
+            if (_timelineUniverseFilter.value == universe) null else universe
         _exploredTimeline.value = true
     }
 
-    fun setWatchlistFilter(status: WatchStatus?) {
-        _watchlistFilter.value = status
-    }
+    fun setWatchlistFilter(status: WatchStatus?) { _watchlistFilter.value = status }
 
-    fun toggleOnlyFavorites() {
-        _onlyFavorites.value = !_onlyFavorites.value
-    }
+    fun toggleOnlyFavorites() { _onlyFavorites.value = !_onlyFavorites.value }
 
-    fun markCharacterExplored() {
-        _exploredCharactersCount.value += 1
-    }
+    fun markCharacterExplored() { _exploredCharactersCount.value += 1 }
 
-    fun getTimelineNodes(): List<TimelineNode> {
-        return repository.getTimelineNodes(
-            universeFilter = _timelineUniverseFilter.value,
-            isChronologicalStoryOrder = _timelineChronological.value
-        )
-    }
+    fun getTimelineNodes(): List<TimelineNode> = repository.getTimelineNodes(
+        universeFilter = _timelineUniverseFilter.value,
+        isChronologicalStoryOrder = _timelineChronological.value
+    )
+
+    // Convenience lookups used by detail screens.
+    fun mediaById(id: String): MediaItem? = catalog.value.media.find { it.id == id }
+    fun characterById(id: String): HeroCharacter? = catalog.value.characters.find { it.id == id }
+    fun teamById(id: String): SuperTeam? = catalog.value.teams.find { it.id == id }
+    fun universeById(id: String): SuperUniverse? =
+        catalog.value.universes.find { it.id == id || it.code.id == id }
 }

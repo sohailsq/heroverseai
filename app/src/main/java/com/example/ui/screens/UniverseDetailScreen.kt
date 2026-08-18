@@ -37,6 +37,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -52,7 +54,7 @@ import com.example.ui.components.getUniverseColor
 import com.example.ui.theme.BackgroundDark
 import com.example.ui.theme.CardStrokeSubtle
 import com.example.ui.theme.GlassWhite10
-import com.example.ui.theme.PrimaryCyan
+import com.example.ui.theme.AccentPrimary
 import com.example.ui.theme.SurfaceDark
 import com.example.ui.theme.SurfaceVariantDark
 import com.example.ui.theme.TextPrimary
@@ -68,7 +70,8 @@ fun UniverseDetailScreen(
     onNavigateToMedia: (String) -> Unit,
     onNavigateToCharacter: (String) -> Unit
 ) {
-    val universe = viewModel.allUniverses.find { it.id == universeId || it.code.id == universeId }
+    val catalog by viewModel.catalog.collectAsState()
+    val universe = catalog.universes.find { it.id == universeId || it.code.id == universeId }
 
     if (universe == null) {
         Box(
@@ -83,8 +86,8 @@ fun UniverseDetailScreen(
     }
 
     val accent = getUniverseColor(universe.code)
-    val mediaInUniverse = viewModel.allMedia.filter { it.universe == universe.code }
-    val charactersInUniverse = viewModel.allCharacters.filter { it.universe == universe.code }
+    val mediaInUniverse = catalog.media.filter { it.universe == universe.code }
+    val charactersInUniverse = catalog.characters.filter { it.universe == universe.code }
 
     LazyColumn(
         modifier = Modifier
@@ -159,7 +162,7 @@ fun UniverseDetailScreen(
                     Text(
                         text = "ESTABLISHED ${universe.debutYear} • ${universe.timelineType.uppercase()}",
                         style = MaterialTheme.typography.labelSmall,
-                        color = PrimaryCyan,
+                        color = AccentPrimary,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 1.5.sp
                     )
@@ -176,7 +179,7 @@ fun UniverseDetailScreen(
                 Text(
                     text = universe.tagLine,
                     style = MaterialTheme.typography.titleMedium,
-                    color = PrimaryCyan,
+                    color = AccentPrimary,
                     fontWeight = FontWeight.Bold,
                     fontStyle = androidx.compose.ui.text.font.FontStyle.Italic
                 )
@@ -207,7 +210,7 @@ fun UniverseDetailScreen(
                             Icon(
                                 imageVector = Icons.Rounded.Movie,
                                 contentDescription = null,
-                                tint = PrimaryCyan,
+                                tint = AccentPrimary,
                                 modifier = Modifier.size(20.dp)
                             )
                             Spacer(modifier = Modifier.height(4.dp))
@@ -238,7 +241,7 @@ fun UniverseDetailScreen(
                             Icon(
                                 imageVector = Icons.Rounded.Tv,
                                 contentDescription = null,
-                                tint = PrimaryCyan,
+                                tint = AccentPrimary,
                                 modifier = Modifier.size(20.dp)
                             )
                             Spacer(modifier = Modifier.height(4.dp))
@@ -310,9 +313,7 @@ fun UniverseDetailScreen(
                         MediaCard(
                             media = item,
                             onClick = { onNavigateToMedia(item.id) },
-                            cardWidth = 145,
-                            cardHeight = 200
-                        )
+                            cardWidth = 145)
                     }
                 }
             }

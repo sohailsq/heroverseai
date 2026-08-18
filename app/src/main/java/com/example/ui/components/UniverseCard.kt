@@ -39,8 +39,8 @@ import androidx.compose.ui.unit.sp
 import com.example.data.model.SuperTeam
 import com.example.data.model.SuperUniverse
 import com.example.ui.theme.CardStrokeSubtle
-import com.example.ui.theme.PrimaryCyan
-import com.example.ui.theme.SecondaryPurple
+import com.example.ui.theme.AccentPrimary
+import com.example.ui.theme.AccentViolet
 import com.example.ui.theme.SurfaceDark
 import com.example.ui.theme.SurfaceVariantDark
 import com.example.ui.theme.TextPrimary
@@ -106,7 +106,7 @@ fun UniverseCard(
                             Text(
                                 text = "EST. ${universe.debutYear} • ${universe.timelineType.uppercase()}",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = PrimaryCyan,
+                                color = AccentPrimary,
                                 fontWeight = FontWeight.Bold
                             )
                         }
@@ -118,7 +118,7 @@ fun UniverseCard(
                 Text(
                     text = universe.tagLine,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = PrimaryCyan,
+                    color = AccentPrimary,
                     fontWeight = FontWeight.Bold,
                     fontStyle = androidx.compose.ui.text.font.FontStyle.Italic
                 )
@@ -149,7 +149,7 @@ fun UniverseCard(
                         Icon(
                             imageVector = Icons.Rounded.Movie,
                             contentDescription = null,
-                            tint = PrimaryCyan,
+                            tint = AccentPrimary,
                             modifier = Modifier.size(14.dp)
                         )
                         Spacer(modifier = Modifier.width(5.dp))
@@ -171,7 +171,7 @@ fun UniverseCard(
                         Icon(
                             imageVector = Icons.Rounded.Tv,
                             contentDescription = null,
-                            tint = SecondaryPurple,
+                            tint = AccentViolet,
                             modifier = Modifier.size(14.dp)
                         )
                         Spacer(modifier = Modifier.width(5.dp))
@@ -218,14 +218,14 @@ fun TeamCard(
                         modifier = Modifier
                             .size(42.dp)
                             .clip(RoundedCornerShape(12.dp))
-                            .background(SecondaryPurple.copy(alpha = 0.25f))
-                            .border(1.dp, SecondaryPurple, RoundedCornerShape(12.dp)),
+                            .background(AccentViolet.copy(alpha = 0.25f))
+                            .border(1.dp, AccentViolet, RoundedCornerShape(12.dp)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Groups,
                             contentDescription = null,
-                            tint = SecondaryPurple,
+                            tint = AccentViolet,
                             modifier = Modifier.size(24.dp)
                         )
                     }
@@ -240,7 +240,7 @@ fun TeamCard(
                         Text(
                             text = team.universe.displayName.uppercase(),
                             style = MaterialTheme.typography.labelSmall,
-                            color = PrimaryCyan,
+                            color = AccentPrimary,
                             fontWeight = FontWeight.Bold
                         )
                     }

@@ -47,8 +47,8 @@ import com.example.data.model.MediaItem
 import com.example.ui.theme.AccentGold
 import com.example.ui.theme.BackgroundDark
 import com.example.ui.theme.CardStrokeSubtle
-import com.example.ui.theme.PrimaryCyan
-import com.example.ui.theme.SecondaryPurple
+import com.example.ui.theme.AccentPrimary
+import com.example.ui.theme.AccentViolet
 import com.example.ui.theme.SurfaceDark
 import com.example.ui.theme.SurfaceElevated
 import com.example.ui.theme.TextPrimary
@@ -107,7 +107,7 @@ fun HeroBanner(
                 .height(180.dp)
                 .background(
                     Brush.radialGradient(
-                        colors = listOf(PrimaryCyan.copy(alpha = 0.15f), Color.Transparent),
+                        colors = listOf(AccentPrimary.copy(alpha = 0.15f), Color.Transparent),
                         radius = 500f
                     )
                 )
@@ -193,7 +193,7 @@ fun HeroBanner(
                 Text(
                     text = media.tagLine,
                     style = MaterialTheme.typography.titleSmall,
-                    color = PrimaryCyan,
+                    color = AccentPrimary,
                     fontWeight = FontWeight.SemiBold,
                     fontStyle = androidx.compose.ui.text.font.FontStyle.Italic
                 )
@@ -220,7 +220,7 @@ fun HeroBanner(
                 Button(
                     onClick = onPlayTrailer,
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = PrimaryCyan,
+                        containerColor = AccentPrimary,
                         contentColor = BackgroundDark
                     ),
                     shape = RoundedCornerShape(12.dp),
@@ -245,11 +245,11 @@ fun HeroBanner(
                 OutlinedButton(
                     onClick = onWatchlistToggle,
                     colors = ButtonDefaults.outlinedButtonColors(
-                        contentColor = if (isWatched) PrimaryCyan else if (isInWatchlist) AccentGold else TextPrimary
+                        contentColor = if (isWatched) AccentPrimary else if (isInWatchlist) AccentGold else TextPrimary
                     ),
                     border = androidx.compose.foundation.BorderStroke(
                         1.dp,
-                        if (isWatched) PrimaryCyan else if (isInWatchlist) AccentGold else CardStrokeSubtle
+                        if (isWatched) AccentPrimary else if (isInWatchlist) AccentGold else CardStrokeSubtle
                     ),
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier

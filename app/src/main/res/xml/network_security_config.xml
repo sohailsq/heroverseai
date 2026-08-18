@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Release policy: HTTPS only.
+
+  The debug build overlays this file (app/src/debug/res/xml/network_security_config.xml)
+  to allow cleartext, because the local API server runs on plain HTTP over the LAN.
+  Keeping the two separate means a shipped build can never fall back to cleartext.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

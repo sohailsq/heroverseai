@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug-only override.
+
+  Permits cleartext HTTP so the app can reach `npm start` on a development
+  machine at an arbitrary LAN address (Android matches this config by hostname,
+  not by CIDR, so listing private ranges here would not work). This file is not
+  part of the release build.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
