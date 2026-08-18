@@ -1,0 +1,42 @@
+package com.example.data.local
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface WatchItemDao {
+
+    @Query("SELECT * FROM watch_items")
+    fun getAllWatchItems(): Flow<List<WatchItemEntity>>
+
+    @Query("SELECT * FROM watch_items WHERE mediaId = :mediaId LIMIT 1")
+    fun getWatchItemFlow(mediaId: String): Flow<WatchItemEntity?>
+
+    @Query("SELECT * FROM watch_items WHERE mediaId = :mediaId LIMIT 1")
+    suspend fun getWatchItem(mediaId: String): WatchItemEntity?
+
+    @Query("SELECT * FROM watch_items WHERE watchStatus = :status")
+    fun getItemsByStatus(status: String): Flow<List<WatchItemEntity>>
+
+    @Query("SELECT * FROM watch_items WHERE isFavorite = 1")
+    fun getFavorites(): Flow<List<WatchItemEntity>>
+
+    @Query("SELECT * FROM watch_items WHERE userRating > 0")
+    fun getRatedItems(): Flow<List<WatchItemEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertOrUpdate(item: WatchItemEntity)
+
+    @Update
+    suspend fun update(item: WatchItemEntity)
+
+    @Query("DELETE FROM watch_items WHERE mediaId = :mediaId")
+    suspend fun delete(mediaId: String)
+
+    @Query("DELETE FROM watch_items")
+    suspend fun clearAll()
+}
